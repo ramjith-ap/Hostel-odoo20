@@ -9,11 +9,12 @@
     'installable': True,
     'data': [
         'security/ir.access.csv',
+        'data/ir_sequence_data.xml',
+        'data/demo_facilities.xml',
         'views/hostel_facilities_views.xml',
         'views/hostel_student_views.xml',
         'views/hostel_room_views.xml',
         'views/hostel_menu.xml',
-        'data/ir_sequence_data.xml',
     ]
 
 }

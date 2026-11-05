@@ -29,6 +29,7 @@
                             <field name="age" string="Age"/>
                             <field name="room_id" string="Room "/>
                             <field name="invoice_status" string="Invoice status"/>
+                            <field name="company_id" string="Company"/>
                         </group>
                     </group>
                 </sheet>

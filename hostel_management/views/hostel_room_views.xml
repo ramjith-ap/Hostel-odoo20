@@ -25,9 +25,12 @@
                         </group>
                         <group>
                             <field name="base_rent" string="Base rent of room"/>
+                            <field name="currency_id" string="Currency"/>
                             <field name="room_facilities_ids" string="Facilities used" widget="many2many_tags"/>
                             <field name="status" string="Status"/>
                             <field name="student_ids" string="Students in room" widget="many2many_tags"/>
+                            <field name="company_id" string="Company"/>
+
                         </group>
                     </group>
                 </sheet>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+<!--ac product-->
+    <record id="ac_facility" model="hostel.facility">
+        <field name="name">AC</field>
+        <field name="monthly_charge">250.0</field>
+    </record>
+<!--    TV product-->
+    <record id="tv_facility" model="hostel.facility">
+        <field name="name">TV</field>
+        <field name="monthly_charge">100.0</field>
+    </record>
+
+<!--    WIfi-->
+    <record id="wifi_facility" model="hostel.facility">
+        <field name="name">WIFI</field>
+        <field name="monthly_charge">50.0</field>
+    </record>
+
+    </data>
+</odoo>
