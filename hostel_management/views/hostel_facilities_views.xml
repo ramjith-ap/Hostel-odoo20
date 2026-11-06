@@ -15,8 +15,8 @@
         <field name="arch" type="xml">
             <form>
                 <group>
-                    <field name="name" string="Name of facility"/>
-                    <field name="monthly_charge" string="Monthly charge of facility"/>
+                    <field name="name" string="Name "/>
+                    <field name="monthly_charge"/>
                     <field name="currency_id" string="Currency"/>
                 </group>
                 <group>

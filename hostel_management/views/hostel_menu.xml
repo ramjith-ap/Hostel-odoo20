@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <menuitem id="hostel_menu" name="Hostel"/>
-    <menuitem id="hostel_facility_menu" name="Facilities" parent="hostel_menu" action="hostel_facility_view_action"/>
-    <menuitem id="hostel_students_menu" name="Students" parent="hostel_menu" action="hostel_students_view_action"/>
     <menuitem id="hostel_rooms_menu" name="Rooms" parent="hostel_menu" action="hostel_rooms_view_action"/>
+    <menuitem id="hostel_students_menu" name="Students" parent="hostel_menu" action="hostel_students_view_action"/>
+    <menuitem id="hostel_facility_menu" name="Facilities" parent="hostel_menu" action="hostel_facility_view_action"/>
 </odoo>
