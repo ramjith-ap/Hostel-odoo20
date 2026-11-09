@@ -25,14 +25,17 @@
                             <field name="name"/>
                             <field name="type"/>
                             <field name="number_of_beds"/>
+                            <field name="students_count"/>
                         </group>
                         <group>
                             <field name="base_rent" />
+                            <field name="total_rent"/>
                             <field name="currency_id"/>
                             <field name="room_facilities_ids"
                                    widget="many2many_tags"/>
                             <field name="student_ids"
                                    widget="many2many_tags"/>
+<!--                                   readonly="status in ['full']"/>-->
                             <field name="company_id" />
 
                         </group>

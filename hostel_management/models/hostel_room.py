@@ -1,7 +1,12 @@
+# -*- coding: utf-8 -*-
+"""Module to represent a hostel room"""
+
+
 from odoo import fields, models, api
 
 
-class Hostel_Room(models.Model):
+class HostelRoom(models.Model):
+    """Class to represent a hostel room"""
     _name = 'hostel.room'
     _description = 'Hostel Room'
     _inherit = ['mail.thread', 'mail.activity.mixin']
@@ -30,7 +35,8 @@ class Hostel_Room(models.Model):
                                ('full', 'Full')],
                               string='Status',
                               tracking=True,
-                              help='Status')
+                              help='Status',
+                              compute='_compute_status',store=True)
     student_ids = fields.One2many('hostel.students',
                                   'room_id',
                                   string='Students in room',
@@ -45,11 +51,35 @@ class Hostel_Room(models.Model):
                                   string='Currency',
                                   related='company_id.currency_id',
                                   help='Currency ')
-
+    students_count = fields.Integer(string='Number of Students',
+                                    compute='_student_count',default=0)
+    total_rent = fields.Monetary(string='Total Rent',compute='_compute_total_rent',)
     @api.model_create_multi
     def create(self, vals):
+        """Method to give default sequencing for rooms created"""
         for val in vals:
             if val.get('number', ('New')) == ('New'):
                 val['number'] = (self.env['ir.sequence']
                                       .next_by_code('hostel.room'))
-        return super(Hostel_Room, self).create(vals)
+        return super().create(vals)
+
+
+    @api.depends('student_ids')
+    def _student_count(self):
+        for record in self:
+            record.students_count = len(record.student_ids)
+
+    @api.depends('students_count','number_of_beds')
+    def _compute_status(self):
+        for record in self:
+            if record.students_count == 0:
+                record.status = 'empty'
+            elif record.students_count == record.number_of_beds:
+                record.status = 'full'
+            else:
+                record.status = 'partial'
+
+    @api.depends('room_facilities_ids','base_rent')
+    def _compute_total_rent(self):
+        for record in self:
+            record.total_rent = sum(record.room_facilities_ids.mapped('monthly_charge'))+record.base_rent

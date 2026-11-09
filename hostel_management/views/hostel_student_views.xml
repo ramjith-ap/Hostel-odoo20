@@ -12,9 +12,12 @@
         <field name="model">hostel.students</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="allot_room_btn_action" type="object" string="Allot Room" invisible="room_id"/>
+                </header>
 
                 <sheet>
-                    <field name="photo" widget="contact_image"
+                    <field name="image_1920" widget="contact_image"
                            class="oe_avatar"/>
                     <h1>
                         <field name="code"/>
@@ -25,7 +28,7 @@
                             <field name="email"/>
                             <field name="phone"/>
                             <field name="gender"/>
-                            <field name="date_joined"/>
+                            <field name="assigned_date"/>
                             <field name="room_id"/>
                             <field name="invoice_status"/>
                         </group>

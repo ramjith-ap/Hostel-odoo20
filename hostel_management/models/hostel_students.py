@@ -1,20 +1,21 @@
+# -*- coding: utf-8 -*-
+
 import datetime
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 
-class Hostel_Students(models.Model):
+class HostelStudents(models.Model):
+    """Class to represent a hostel students"""
     _name = 'hostel.students'
     _description = 'Hostel Students'
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _inherits = {'res.partner': 'partner_id'}
 
-    code = fields.Char(string='Code',
-                               default=lambda self: ('New'),
-                               tracking=True,
-                               readonly=True,)
-    photo = fields.Image(readonly=False,)
+    code = fields.Char(string='Code', default=lambda self: ('New'),
+                       tracking=True, readonly=True,)
+
     amount = fields.Float(string='Amount',
                           tracking=True,
                           help='Amount Pending')
@@ -36,12 +37,13 @@ class Hostel_Students(models.Model):
                               string='Room',
                               readonly=True,
                               tracking=True,
-                              help='Room where this student belongs to')
+                              help='Room where this student belongs to',
+                              ondelete='set null',)
     gender = fields.Selection([('male', 'Male'), ('female', 'Female')],
                               string='Gender',
                               tracking=True,
                               help='Gender of student')
-    date_joined = fields.Date(string='Date Joined',
+    assigned_date = fields.Date(string='Assigned Date',
                               tracking=True,
                               help='Date of Joining')
     company_id = fields.Many2one('res.company',
@@ -58,14 +60,16 @@ class Hostel_Students(models.Model):
 
     @api.model_create_multi
     def create(self, vals):
+        """Method to create a new hostel students codes"""
         for val in vals:
             if val.get('code',('New')) == ('New'):
                 val['code'] = (self.env['ir.sequence']
                                        .next_by_code('hostel.student'))
-        return super(Hostel_Students, self).create(vals)
+        return super().create(vals)
 
     @api.depends('dob')
     def _compute_age(self):
+        """method to compute age from ddate of birth"""
         for record in self:
             if record.dob:
                 record.age = fields.Date.today().year - record.dob.year
@@ -76,8 +80,21 @@ class Hostel_Students(models.Model):
 
     @api.depends('partner_id.name', 'code')
     def _compute_display_name(self):
+        """method  to change the display name  to student id and student  name"""
         for record in self:
             name = record.code
             if record.partner_id.name:
                 name = name +f" -{record.partner_id.name}"
             record.display_name = name
+
+    def allot_room_btn_action(self):
+        for record in self:
+            if not record.room_id:
+                record.room_id = (self.env['hostel.room'].search(
+                    ['|',('status', '=', 'empty'),
+                     ('status', '=', 'partial')],limit=1))
+                if not record.room_id:
+                    raise UserError("room illa bro")
+                record.room_id.message_post(
+                    body=("New student is allotted to this room"))
+                record.assigned_date = fields.Date.today()
