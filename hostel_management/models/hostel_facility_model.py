@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+"""This module represent a hostel facility model and functions"""
 
 from odoo import models, api, fields
 from odoo.exceptions import UserError

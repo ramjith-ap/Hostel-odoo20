@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
-
+"""This module represent model of hostel students"""
 import datetime
-
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
@@ -14,7 +13,7 @@ class HostelStudents(models.Model):
     _inherits = {'res.partner': 'partner_id'}
 
     code = fields.Char(string='Code', default=lambda self: ('New'),
-                       tracking=True, readonly=True,)
+                       tracking=True, readonly=True,copy=False)
 
     amount = fields.Float(string='Amount',
                           tracking=True,
@@ -88,13 +87,14 @@ class HostelStudents(models.Model):
             record.display_name = name
 
     def allot_room_btn_action(self):
+        """ allot room button action"""
         for record in self:
             if not record.room_id:
                 record.room_id = (self.env['hostel.room'].search(
                     ['|',('status', '=', 'empty'),
                      ('status', '=', 'partial')],limit=1))
                 if not record.room_id:
-                    raise UserError("room illa bro")
+                    raise UserError("No Vaccant Rooms Are Available")
                 record.room_id.message_post(
                     body=("New student is allotted to this room"))
                 record.assigned_date = fields.Date.today()

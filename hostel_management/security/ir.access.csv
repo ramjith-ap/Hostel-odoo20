@@ -2,3 +2,4 @@ id,name,model_id,group_id/id,operation,domain
 hostel_facilities,hostel_facilities,hostel.facility,base.group_user,crud
 hostel_students,hostel_students,hostel.students,base.group_user,crud
 hostel_rooms,hostel_rooms,hostel.room,base.group_user,crud
+hostel_leave_request,hostel_leave_request,hostel.leave.request,base.group_user,crud

@@ -5,6 +5,8 @@
         <field name="name">Rooms</field>
         <field name="res_model">hostel.room</field>
         <field name="view_mode">list,form,kanban</field>
+        <field name="context">{'search_default_available': True}</field>
+
     </record>
     <!--room form view-->
     <record id="hostel_room_view_form" model="ir.ui.view">
@@ -25,24 +27,47 @@
                             <field name="name"/>
                             <field name="type"/>
                             <field name="number_of_beds"/>
-                            <field name="students_count"/>
+<!--                            <field name="students_count"/>-->
                         </group>
                         <group>
-                            <field name="base_rent" />
+                            <field name="base_rent"/>
                             <field name="total_rent"/>
                             <field name="currency_id"/>
                             <field name="room_facilities_ids"
                                    widget="many2many_tags"/>
-                            <field name="student_ids"
-                                   widget="many2many_tags"/>
+<!--                        <field name="student_ids"-->
+<!--                                   widget="many2many_tags"/>-->
 <!--                                   readonly="status in ['full']"/>-->
-                            <field name="company_id" />
-
+                            <field name="company_id"/>
                         </group>
                     </group>
+                    <tree>
+                        <field name="student_ids"
+                               readonly="True">
+                        <list>
+                            <field name="name"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </list>
+                        </field>
+                    </tree>
                 </sheet>
                 <chatter/>
             </form>
+        </field>
+    </record>
+    <record id="room_search_view" model="ir.ui.view">
+        <field name="name">room search</field>
+        <field name="model">hostel.room</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="number"/>
+                <field name="number_of_beds"/>
+                <filter string="Bed Count" name="groupby_bedcount"
+                        context="{'group_by': 'number_of_beds'}"/>
+                <filter name="available" string="Available Rooms"
+                        domain="['|',('status','=','partial'),('status','=','empty')]"/>
+            </search>
         </field>
     </record>
 </odoo>

@@ -17,12 +17,14 @@ class HostelRoom(models.Model):
                               tracking=True,
                               default=lambda self: ('New'),
                               help='Room Number',readonly=True)
-    type = fields.Char(string='Type',
-                            tracking=True,
+    type = fields.Selection([('single','Single'),('double','Double')],
+                            string='Type', tracking=True,required=True,
                             help='Room Type')
     number_of_beds = fields.Integer(string='Number of Beds',
                                     tracking=True,
-                                    help='Number of Beds')
+                                    help='Number of Beds',
+                                    default=1,
+                                    required=True)
     base_rent = fields.Monetary(string='Base Rent',
                                tracking=True,
                                help='Base Rent')
@@ -53,7 +55,8 @@ class HostelRoom(models.Model):
                                   help='Currency ')
     students_count = fields.Integer(string='Number of Students',
                                     compute='_student_count',default=0)
-    total_rent = fields.Monetary(string='Total Rent',compute='_compute_total_rent',)
+    total_rent = fields.Monetary(string='Total Rent',
+                                 compute='_compute_total_rent',inverse='_inverse_total_rent',)
     @api.model_create_multi
     def create(self, vals):
         """Method to give default sequencing for rooms created"""
@@ -66,11 +69,13 @@ class HostelRoom(models.Model):
 
     @api.depends('student_ids')
     def _student_count(self):
+        """Method to calculate student count in room"""
         for record in self:
             record.students_count = len(record.student_ids)
 
     @api.depends('students_count','number_of_beds')
     def _compute_status(self):
+        """Method to calculate status of room"""
         for record in self:
             if record.students_count == 0:
                 record.status = 'empty'
@@ -81,5 +86,13 @@ class HostelRoom(models.Model):
 
     @api.depends('room_facilities_ids','base_rent')
     def _compute_total_rent(self):
+        """method to calculate total rent of room"""
         for record in self:
-            record.total_rent = sum(record.room_facilities_ids.mapped('monthly_charge'))+record.base_rent
+            record.total_rent = sum(record.room_facilities_ids.mapped
+                                    ('monthly_charge'))+record.base_rent
+
+
+    def _inverse_total_rent(self):
+        """method to inverse total rent of room"""
+        for record in self:
+            record.base_rent =record.total_rent-sum(record.room_facilities_ids.mapped('monthly_charge'))

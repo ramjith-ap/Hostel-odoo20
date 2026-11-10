@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hostel_leave_request_view_action" model="ir.actions.act_window">
+        <field name="name">Leave request</field>
+        <field name="res_model">hostel.leave.request</field>
+        <field name="view_mode">list,form,kanban</field>
+    </record>
+
+
+    <!--   facility form view-->
+    <record id="hostel_leave_request_view_form" model="ir.ui.view">
+        <field name="name">hostel.leave.request.form</field>
+        <field name="model">hostel.leave.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="approve_button_action" type="object"
+                            string="Approve"
+                            invisible="status in ['approved','rejected','cancelled']"/>
+                    <button name="reject_button_action" type="object"
+                            string="Reject" invisible="status in ['rejected','approved','cancelled']"/>
+                    <field name="status" widget="statusbar"/>
+
+                </header>
+                <sheet>
+                    <group>
+                    <group>
+                        <field name="student_id"/>
+                        <field name="leave_type"/>
+                    </group>
+                    <group>
+                        <field name="from_date" widget="daterange" options="{'end_date_field':'to_date','datepicker':{'maxDate': 'now'}}"/>
+                    </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+
+</odoo>
+
+
