@@ -13,14 +13,19 @@ class HostelLeaveRequest(models.Model):
 
     student_id = fields.Many2one('hostel.students',string='Student',
                                  required=True)
-    from_date = fields.Date(string='From Date',required=True)
-    to_date = fields.Date(string='To Date',required=True)
+    from_date = fields.Date(string='From Date',required=True,
+                            default=fields.Date.today())
+    to_date = fields.Date(string='To Date',required=True,
+                          default=fields.Date.today())
     status = fields.Selection([('new','New'),('approved','Approved'),
                                ('rejected','Rejected'),('cancelled','Cancelled')
                                ],string='Status',tracking=True,default='new')
     leave_type = fields.Selection([('home visit','Home Visit'),
                                    ('medical','Medical'),('personal','Personal')
-                                      ,('other','Other')],string='Type')
+                                      ,('other','Other')],string='Type',
+                                  required=True,default='home visit')
+    duration = fields.Integer(string='Duration',required=True,
+                              compute='_compute_duration')
 
 
     def approve_button_action(self):
@@ -39,13 +44,16 @@ class HostelLeaveRequest(models.Model):
     def _check_from_date(self):
         for record in self:
             if record.from_date < fields.Date.today():
-                raise UserError("Please enter a valid date")
+                raise UserError("Please enter a valid from date")
 
     @api.constrains('to_date')
     def _check_to_date(self):
         for record in self:
             if record.to_date < record.from_date:
-                raise UserError("Please enter a valid date")
+                raise UserError("Please enter a valid end date")
 
-
-
+    @api.depends('from_date','to_date')
+    def _compute_duration(self):
+        for record in self:
+            if record.from_date and record.to_date:
+                record.duration = (record.to_date - record.from_date).days

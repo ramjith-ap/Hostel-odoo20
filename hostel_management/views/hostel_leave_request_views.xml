@@ -26,16 +26,30 @@
                 <sheet>
                     <group>
                     <group>
-                        <field name="student_id"/>
+                        <field name="student_id" domain="[('room_id','!=',False)]" options="{'no_create':true,}"/>
                         <field name="leave_type"/>
                     </group>
                     <group>
-                        <field name="from_date" widget="daterange" options="{'end_date_field':'to_date','datepicker':{'maxDate': 'now'}}"/>
+                        <field name="from_date" widget="daterange" options="{'end_date_field':'to_date','min_date': 'today'}"/>
+                        <field name="duration"/>
                     </group>
                     </group>
                 </sheet>
                 <chatter/>
             </form>
+        </field>
+    </record>
+    <!--    list view-->
+     <record id="hostel_leave_request_list_view" model="ir.ui.view">
+        <field name="name">hostel.leave.request.list.view</field>
+        <field name="model">hostel.leave.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_id"/>
+                <field name="from_date"/>
+                <field name="to_date"/>
+                <field name="leave_type"/>
+            </list>
         </field>
     </record>
 

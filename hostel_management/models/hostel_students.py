@@ -35,7 +35,7 @@ class HostelStudents(models.Model):
     room_id = fields.Many2one('hostel.room',
                               string='Room',
                               readonly=True,
-                              tracking=True,
+                              tracking=True,copy=False,
                               help='Room where this student belongs to',
                               ondelete='set null',)
     gender = fields.Selection([('male', 'Male'), ('female', 'Female')],
@@ -44,7 +44,8 @@ class HostelStudents(models.Model):
                               help='Gender of student')
     assigned_date = fields.Date(string='Assigned Date',
                               tracking=True,
-                              help='Date of Joining')
+                              help='Date of Joining',
+                                readonly=True,)
     company_id = fields.Many2one('res.company',
                                  string='Company',
                                  default=lambda self: self.env.company,
@@ -86,15 +87,15 @@ class HostelStudents(models.Model):
                 name = name +f" -{record.partner_id.name}"
             record.display_name = name
 
-    def allot_room_btn_action(self):
-        """ allot room button action"""
-        for record in self:
-            if not record.room_id:
-                record.room_id = (self.env['hostel.room'].search(
-                    ['|',('status', '=', 'empty'),
-                     ('status', '=', 'partial')],limit=1))
-                if not record.room_id:
-                    raise UserError("No Vaccant Rooms Are Available")
-                record.room_id.message_post(
-                    body=("New student is allotted to this room"))
-                record.assigned_date = fields.Date.today()
+
+
+    def allot_room_button_action(self):
+        """method to  define allot button action"""
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Allot Room',
+            'res_model': 'allot.room',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_student_id':self.id},
+        }

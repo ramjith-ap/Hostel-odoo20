@@ -27,18 +27,16 @@
                             <field name="name"/>
                             <field name="type"/>
                             <field name="number_of_beds"/>
-<!--                            <field name="students_count"/>-->
                         </group>
                         <group>
                             <field name="base_rent"/>
                             <field name="total_rent"/>
                             <field name="currency_id"/>
                             <field name="room_facilities_ids"
-                                   widget="many2many_tags"/>
-<!--                        <field name="student_ids"-->
-<!--                                   widget="many2many_tags"/>-->
-<!--                                   readonly="status in ['full']"/>-->
-                            <field name="company_id"/>
+                                   widget="many2many_tags"
+                                   options="{'no_create':true,}"/>
+                            <field name="company_id"
+                                   options="{'no_create':true,}"/>
                         </group>
                     </group>
                     <tree>
@@ -56,6 +54,7 @@
             </form>
         </field>
     </record>
+<!--    room search view-->
     <record id="room_search_view" model="ir.ui.view">
         <field name="name">room search</field>
         <field name="model">hostel.room</field>
@@ -70,4 +69,18 @@
             </search>
         </field>
     </record>
+<!--    list view-->
+     <record id="hostel_rooms_list_view" model="ir.ui.view">
+        <field name="name">hostel.rooms.list.view</field>
+        <field name="model">hostel.room</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="number"/>
+                <field name="room_facilities_ids" widget="many2many_tags"/>
+                <field name="type"/>
+                <field name="number_of_beds"/>
+            </list>
+        </field>
+    </record>
 </odoo>
+

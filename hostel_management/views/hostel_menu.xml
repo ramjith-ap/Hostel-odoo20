@@ -6,5 +6,4 @@
     <menuitem id="hostel_configuration_menu" name="Configuration" parent="hostel_menu"/>
     <menuitem id="hostel_facility_menu" name="Facilities" parent="hostel_configuration_menu" action="hostel_facility_view_action"/>
     <menuitem id="hostel_leave_request_menu" name="Leave Request" parent="hostel_configuration_menu" action="hostel_leave_request_view_action"/>
-
 </odoo>

@@ -15,6 +15,7 @@
         'views/hostel_student_views.xml',
         'views/hostel_room_views.xml',
         'views/hostel_leave_request_views.xml',
+        'wizard/allot_room_wizard_views.xml',
         'views/hostel_menu.xml'],
     'demo': [
         'demo/demo_facilities.xml',

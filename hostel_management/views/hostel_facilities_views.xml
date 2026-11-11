@@ -20,11 +20,22 @@
                     <field name="currency_id" string="Currency"/>
                 </group>
                 <group>
-                    <field name="company_id" string="Company"/>
+                    <field name="company_id" string="Company" options="{'no_create':true,}"/>
                 </group>
             </form>
         </field>
     </record>
 
+<!--    list view-->
+     <record id="hostel_facility_list_view" model="ir.ui.view">
+        <field name="name">hostel.facility.list.view</field>
+        <field name="model">hostel.facility</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="monthly_charge"/>
+            </list>
+        </field>
+    </record>
 
 </odoo>
