@@ -1,6 +1,6 @@
 {
     'name': 'Hostel Management',
-    'depends': ['base', 'mail'],
+    'depends': ['base', 'mail','sale','account'],
     'description': "New module for managing hostels",
     'version': '20.0.1.0.0',
     'license': 'LGPL-3',
@@ -11,6 +11,7 @@
     'data': [
         'security/ir.access.csv',
         'data/ir_sequence_data.xml',
+        'data/mail_template.xml',
         'views/hostel_facilities_views.xml',
         'views/hostel_student_views.xml',
         'views/hostel_room_views.xml',

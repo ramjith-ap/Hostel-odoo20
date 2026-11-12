@@ -3,6 +3,8 @@
 
 
 from odoo import fields, models, api
+from odoo.tools.safe_eval import datetime
+
 
 
 class HostelRoom(models.Model):
@@ -58,6 +60,9 @@ class HostelRoom(models.Model):
     total_rent = fields.Monetary(string='Total Rent',
                                  compute='_compute_total_rent',
                                  inverse='_inverse_total_rent',)
+    invoice_id = fields.Many2one('account.move',)
+
+
     @api.model_create_multi
     def create(self, vals):
         """Method to give default sequencing for rooms created"""
@@ -99,3 +104,23 @@ class HostelRoom(models.Model):
             record.base_rent =(record.total_rent-
                                sum(record.room_facilities_ids.mapped
                                    ('monthly_charge')))
+
+
+    def create_invoice_room(self):
+        """Method to create invoice room"""
+        for record in self:
+            val=record.student_ids.ids
+            for i in val:
+                invoice = self.env['account.move'].create({
+                    'partner_id': self.env['hostel.students'].browse(i).partner_id.id,
+                    'move_type': 'out_invoice',
+                    'invoice_date': datetime.date.today(),
+                    'invoice_line_ids':[(fields.Command.create({
+                        'product_id':self.env.ref('hostel_management.rental_product').id,
+                         'price_unit':record.total_rent}
+                    ))]
+                })
+
+
+
+

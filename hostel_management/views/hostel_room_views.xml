@@ -16,6 +16,7 @@
             <form>
                 <header>
                     <field name="status" widget="statusbar"/>
+                    <button  name="create_invoice_room" type="object" string="Create Invoice"/>
                 </header>
                 <sheet>
                     <h1>

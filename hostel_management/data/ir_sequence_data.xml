@@ -20,5 +20,14 @@
            <field name="company_id" eval="False"/>
 
        </record>
+
+       <!--        rental product-->
+
+    <record id="rental_product" model="product.product">
+        <field name="name">Room Rent</field>
+        <field name="list_price">50.0</field>
+        <field name="type">service</field>
+    </record>
+
    </data>
 </odoo>

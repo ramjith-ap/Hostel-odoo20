@@ -99,3 +99,18 @@ class HostelStudents(models.Model):
             'target': 'new',
             'context': {'default_student_id':self.id},
         }
+
+
+
+
+class HostelRoomInvoice(models.Model):
+    _inherit = 'account.move'
+
+    def action_post(self):
+        print("hai")
+        template = self.env.ref(
+            'hostel_management.mail_template_invoice_posted')
+        template.send_mail(self.id, force_send=True, )
+
+        return super().action_post()
+

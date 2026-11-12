@@ -18,5 +18,7 @@
         <field name="monthly_charge">50.0</field>
     </record>
 
+
+
     </data>
 </odoo>
