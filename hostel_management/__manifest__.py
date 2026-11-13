@@ -11,11 +11,13 @@
     'data': [
         'security/ir.access.csv',
         'data/ir_sequence_data.xml',
+        'data/product_product_data.xml',
         'data/mail_template.xml',
         'views/hostel_facilities_views.xml',
-        'views/hostel_student_views.xml',
         'views/hostel_room_views.xml',
+        'views/hostel_student_views.xml',
         'views/hostel_leave_request_views.xml',
+        'views/hostel_contact_views.xml',
         'wizard/allot_room_wizard_views.xml',
         'views/hostel_menu.xml'],
     'demo': [

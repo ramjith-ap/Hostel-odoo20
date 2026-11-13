@@ -12,7 +12,7 @@ class HostelLeaveRequest(models.Model):
 
 
     student_id = fields.Many2one('hostel.students',string='Student',
-                                 required=True)
+                                 required=True,ondelete='cascade')
     from_date = fields.Date(string='From Date',required=True,
                             default=fields.Date.today())
     to_date = fields.Date(string='To Date',required=True,
@@ -42,18 +42,21 @@ class HostelLeaveRequest(models.Model):
 
     @api.constrains('from_date')
     def _check_from_date(self):
+        """method to check if from date is less than today"""
         for record in self:
             if record.from_date < fields.Date.today():
                 raise UserError("Please enter a valid from date")
 
     @api.constrains('to_date')
     def _check_to_date(self):
+        """method to check if to date is less than from date"""
         for record in self:
             if record.to_date < record.from_date:
                 raise UserError("Please enter a valid end date")
 
     @api.depends('from_date','to_date')
     def _compute_duration(self):
+        """method to compute duration"""
         for record in self:
             if record.from_date and record.to_date:
                 record.duration = (record.to_date - record.from_date).days

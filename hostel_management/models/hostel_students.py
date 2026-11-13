@@ -2,7 +2,9 @@
 """This module represent model of hostel students"""
 import datetime
 from odoo import api, fields, models
+from odoo.cli import Command
 from odoo.exceptions import UserError
+from odoo.orm.decorators import ondelete
 
 
 class HostelStudents(models.Model):
@@ -57,6 +59,9 @@ class HostelStudents(models.Model):
                                  ondelete='cascade',
                                  tracking=True,
                                  help='Partner')
+    leave_ids = fields.One2many(comodel_name='hostel.leave.request',inverse_name='student_id',)
+    invoice_count = fields.Integer(string='Invoice Count',compute='_compute_invoice_count',)
+
 
     @api.model_create_multi
     def create(self, vals):
@@ -100,17 +105,50 @@ class HostelStudents(models.Model):
             'context': {'default_student_id':self.id},
         }
 
+    def vaccate_room_button_action(self):
+        for record in self:
+            if record.room_id:
+                record.room_id=False
+                record.assigned_date=False
 
+
+
+    def invoice_stat_button_action(self):
+        """method to  define invoice button action"""
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Invoice Stat',
+            'res_model': 'account.move',
+            'view_mode': 'list,form',
+            'domain' :[('partner_id','=',self.partner_id.id)]
+        }
+    @api.depends('partner_id')
+    def _compute_invoice_count(self):
+        for record in self:
+            record.invoice_count =self.env[
+                'account.move'].search_count([
+                ('partner_id','=',record.partner_id.id)])
+
+
+    @api.ondelete(at_uninstall=False)
+    def prevent_delete_student(self):
+        for record in self:
+            if record.room_id:
+                raise UserError("Can't delete student with allocated room")
 
 
 class HostelRoomInvoice(models.Model):
+    """model to extend account_move and add new fields and overwrite method inside it"""
     _inherit = 'account.move'
 
+    room_id = fields.Many2one(comodel_name='hostel.room',)
+
     def action_post(self):
-        print("hai")
+        """method to define new action_post method"""
         template = self.env.ref(
             'hostel_management.mail_template_invoice_posted')
         template.send_mail(self.id, force_send=True, )
 
         return super().action_post()
+
 

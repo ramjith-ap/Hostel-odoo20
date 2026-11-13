@@ -60,7 +60,8 @@ class HostelRoom(models.Model):
     total_rent = fields.Monetary(string='Total Rent',
                                  compute='_compute_total_rent',
                                  inverse='_inverse_total_rent',)
-    invoice_id = fields.Many2one('account.move',)
+    invoice_ids = fields.One2many(comodel_name='account.move',inverse_name='room_id')
+
 
 
     @api.model_create_multi
@@ -106,21 +107,21 @@ class HostelRoom(models.Model):
                                    ('monthly_charge')))
 
 
-    def create_invoice_room(self):
-        """Method to create invoice room"""
+    def create_invoice_button_action(self):
+        """Method to create invoice each students in room"""
         for record in self:
             val=record.student_ids.ids
             for i in val:
                 invoice = self.env['account.move'].create({
-                    'partner_id': self.env['hostel.students'].browse(i).partner_id.id,
+                    'partner_id': self.env['hostel.students'].
+                    browse(i).partner_id.id,
                     'move_type': 'out_invoice',
+                    'room_id':self.id,
                     'invoice_date': datetime.date.today(),
                     'invoice_line_ids':[(fields.Command.create({
-                        'product_id':self.env.ref('hostel_management.rental_product').id,
+                        'product_id':self.env.ref
+                        ('hostel_management.rental_product').id,
                          'price_unit':record.total_rent}
                     ))]
                 })
-
-
-
 

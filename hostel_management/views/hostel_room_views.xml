@@ -8,15 +8,17 @@
         <field name="context">{'search_default_available': True}</field>
 
     </record>
+
     <!--room form view-->
     <record id="hostel_room_view_form" model="ir.ui.view">
         <field name="name">hostel.room.form</field>
         <field name="model">hostel.room</field>
         <field name="arch" type="xml">
             <form>
+
                 <header>
                     <field name="status" widget="statusbar"/>
-                    <button  name="create_invoice_room" type="object" string="Create Invoice"/>
+                    <button  name="create_invoice_button_action" type="object" string="Create Invoice"/>
                 </header>
                 <sheet>
                     <h1>

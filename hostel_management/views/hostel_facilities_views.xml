@@ -8,6 +8,7 @@
     </record>
 
 
+
     <!--   facility form view-->
     <record id="hostel_facility_view_form" model="ir.ui.view">
         <field name="name">hostel.facility.form</field>
