@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """Module to represent a hostel room"""
 
-
 from odoo import fields, models, api
 from odoo.tools.safe_eval import datetime
+from odoo.exceptions import UserError
+from datetime import date
 
 
 
@@ -60,9 +61,6 @@ class HostelRoom(models.Model):
     total_rent = fields.Monetary(string='Total Rent',
                                  compute='_compute_total_rent',
                                  inverse='_inverse_total_rent',)
-    invoice_ids = fields.One2many(comodel_name='account.move',inverse_name='room_id')
-
-
 
     @api.model_create_multi
     def create(self, vals):
@@ -99,6 +97,7 @@ class HostelRoom(models.Model):
                                     ('monthly_charge'))+record.base_rent
 
 
+
     def _inverse_total_rent(self):
         """method to inverse total rent of room"""
         for record in self:
@@ -106,22 +105,35 @@ class HostelRoom(models.Model):
                                sum(record.room_facilities_ids.mapped
                                    ('monthly_charge')))
 
+    def room_invoice_stat_button_action(self):
+        """method to  define invoice button action"""
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Invoice Stat',
+            'res_model': 'account.move',
+            'view_mode': 'list,form',
+            'domain' :[('room_id','=',self.id)]
+            }
 
     def create_invoice_button_action(self):
         """Method to create invoice each students in room"""
         for record in self:
-            val=record.student_ids.ids
-            for i in val:
-                invoice = self.env['account.move'].create({
-                    'partner_id': self.env['hostel.students'].
-                    browse(i).partner_id.id,
-                    'move_type': 'out_invoice',
-                    'room_id':self.id,
-                    'invoice_date': datetime.date.today(),
-                    'invoice_line_ids':[(fields.Command.create({
-                        'product_id':self.env.ref
-                        ('hostel_management.rental_product').id,
-                         'price_unit':record.total_rent}
-                    ))]
-                })
-
+                val = record.student_ids.ids
+                for i in val:
+                    if self.env['hostel.students'].browse(i).next_invoice_date < datetime.date.today():
+                        self.env['account.move'].create({
+                            'partner_id': self.env['hostel.students'].
+                            browse(i).partner_id.id,
+                            'move_type': 'out_invoice',
+                            'room_id': self.id,
+                            'invoice_date': datetime.date.today(),
+                            'invoice_line_ids': [(fields.Command.create({
+                                'product_id': self.env.ref
+                                ('hostel_management.rental_product').id,
+                                'price_unit': record.total_rent}
+                            ))]
+                        })
+                        record.student_ids.invoiced_date = datetime.date.today()
+                    else:
+                          raise (UserError
+                                  ("Invoice already created "))

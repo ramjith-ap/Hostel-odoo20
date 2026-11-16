@@ -10,10 +10,10 @@
         <field name="subject">{{ object.name}} New invoice created</field>
         <field name="body_html" type="html">
             <t>
-                Dear <t t-out="object.partner_id.name or ''">Mitchell Admin</t>,
+                Dear <t t-out="object.partner_id.name or ''"></t>,
                 <br/>
                 <br/>
-                New invoice <t t-out="object.name">INV</t> have been created
+                New invoice <t t-out="object.name or '' "></t> have been created
                 against you<br></br>
                 Please pay it in time to avoid any penalties.
                 <br/>

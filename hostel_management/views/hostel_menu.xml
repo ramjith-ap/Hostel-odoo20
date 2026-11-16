@@ -8,4 +8,5 @@
     <menuitem id="hostel_menu" name="Hostel" parent="hostel_menu_root"/>
     <menuitem id="hostel_students_menu" name="Students" parent="hostel_menu" action="hostel_students_view_action"/>
     <menuitem id="hostel_contacts_menu" name="Contacts" parent="hostel_menu" action="hostel_contact_view_action"/>
+    <menuitem id="hostel_invoices_menu" name="Invoices" parent="hostel_menu" action="hostel_invoice_view_action"/>
 </odoo>

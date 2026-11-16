@@ -1,0 +1,7 @@
+from odoo import api, fields, models
+class HostelContacts(models.Model):
+    """A class to extend contact model"""
+    _inherit = 'res.partner'
+
+    student_ids = fields.One2many(comodel_name='hostel.students',
+                                  inverse_name='partner_id')

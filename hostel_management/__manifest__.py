@@ -18,6 +18,7 @@
         'views/hostel_student_views.xml',
         'views/hostel_leave_request_views.xml',
         'views/hostel_contact_views.xml',
+        'views/hostel_invoices_views.xml',
         'wizard/allot_room_wizard_views.xml',
         'views/hostel_menu.xml'],
     'demo': [
