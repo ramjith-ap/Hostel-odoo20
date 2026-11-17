@@ -4,7 +4,9 @@
 from odoo import fields, models, api
 from odoo.tools.safe_eval import datetime
 from odoo.exceptions import UserError
-from datetime import date
+from datetime import date,timedelta
+from dateutil.relativedelta import relativedelta
+import calendar
 
 
 
@@ -61,6 +63,12 @@ class HostelRoom(models.Model):
     total_rent = fields.Monetary(string='Total Rent',
                                  compute='_compute_total_rent',
                                  inverse='_inverse_total_rent',)
+    invoice_ids=fields.One2many('account.move',
+                                inverse_name='room_id')
+    invoice_count=fields.Integer(string='Invoice Count',
+                                 compute='_compute_invoice_count',)
+    daily_rent = fields.Integer(compute='_compute_daily_rent')
+
 
     @api.model_create_multi
     def create(self, vals):
@@ -105,6 +113,73 @@ class HostelRoom(models.Model):
                                sum(record.room_facilities_ids.mapped
                                    ('monthly_charge')))
 
+    @api.depends('invoice_ids')
+    def _compute_invoice_count(self):
+        """method to compute invoice count"""
+        for record in self:
+            record.invoice_count =self.env[
+                'account.move'].search_count([
+                ('room_id','=',self.id)])
+
+    @api.depends('total_rent','base_rent','room_facilities_ids')
+    def _compute_daily_rent(self):
+        for record in self:
+            record.daily_rent = record.total_rent/(calendar.monthrange
+            (date.today().year,date.today().month)[1])
+
+    def create_invoice_button_action(self):
+        """Method to create invoice each students in room"""
+        for record in self:
+            val = record.student_ids.ids
+            for i in val:
+                if self.env['hostel.students'].browse(i).partner_id.id in \
+                        self.env['account.move'].search(
+                                [('room_id', '=', self.id)]).partner_id.ids:
+                    # student with id i have invoice
+                    for inv in self.env['account.move'].search(
+                            [('room_id', '=', self.id)]).ids:
+                        if ((self.env['account.move'].browse(
+                                inv).invoice_date).month == datetime.date.
+                                today().month):
+                            # print(calendar.monthrange(date.today().year,
+                            # date.today().month)[1])
+                            pass
+                        #    invoice exist for this month
+                        else:
+                            # no invoice in this month
+                            self.env['account.move'].create({
+                                'partner_id': self.env['hostel.students'].
+                                browse(i).partner_id.id,
+                                'move_type': 'out_invoice',
+                                'room_id': self.id,
+                                'invoice_date': datetime.date.today(),
+                                'invoice_line_ids': [(fields.Command.create({
+                                    'product_id': self.env.ref
+                                    ('hostel_management.rental_product').id,
+                                    'price_unit': record.total_rent}
+                                ))]
+                            })
+
+                else:
+                    #  student with id dont have invoice
+                    self.env['account.move'].create({
+                        'partner_id': self.env['hostel.students'].
+                        browse(i).partner_id.id,
+                        'move_type': 'out_invoice',
+                        'room_id': self.id,
+                        'invoice_date': datetime.date.today(),
+                        'invoice_line_ids': [(fields.Command.create({
+                            'product_id': self.env.ref
+                            ('hostel_management.rental_product').id,
+                            'price_unit': record.daily_rent * (
+                                        (calendar.monthrange
+                                        (date.today().year, date.today().month)[
+                                            1]) - self.env[
+                                            'hostel.students'].browse(
+                                    i).assigned_date.day)}
+                        ))]
+                    })
+
     def room_invoice_stat_button_action(self):
         """method to  define invoice button action"""
         return {
@@ -114,26 +189,3 @@ class HostelRoom(models.Model):
             'view_mode': 'list,form',
             'domain' :[('room_id','=',self.id)]
             }
-
-    def create_invoice_button_action(self):
-        """Method to create invoice each students in room"""
-        for record in self:
-                val = record.student_ids.ids
-                for i in val:
-                    if self.env['hostel.students'].browse(i).next_invoice_date < datetime.date.today():
-                        self.env['account.move'].create({
-                            'partner_id': self.env['hostel.students'].
-                            browse(i).partner_id.id,
-                            'move_type': 'out_invoice',
-                            'room_id': self.id,
-                            'invoice_date': datetime.date.today(),
-                            'invoice_line_ids': [(fields.Command.create({
-                                'product_id': self.env.ref
-                                ('hostel_management.rental_product').id,
-                                'price_unit': record.total_rent}
-                            ))]
-                        })
-                        record.student_ids.invoiced_date = datetime.date.today()
-                    else:
-                          raise (UserError
-                                  ("Invoice already created "))

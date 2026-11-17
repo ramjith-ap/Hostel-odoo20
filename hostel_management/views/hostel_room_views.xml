@@ -23,7 +23,7 @@
                 <div name="button_box" groups="base.group_user" position="inside" >
                     <button name="room_invoice_stat_button_action" type="object" class="oe_stat_button"
                                     string="Invoices" icon="payments">
-<!--                        <field name="invoice_count" widget="statinfo" string="Invoices"/>-->
+                        <field name="invoice_count" widget="statinfo" string="Invoices"/>
                     </button>
                 </div>
                     <h1>
@@ -38,6 +38,7 @@
                         <group>
                             <field name="base_rent"/>
                             <field name="total_rent"/>
+                            <field name="daily_rent"/>
                             <field name="currency_id"/>
                             <field name="room_facilities_ids"
                                    widget="many2many_tags"

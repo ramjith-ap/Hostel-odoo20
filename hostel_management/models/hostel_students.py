@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
 """This module represent model of hostel students"""
 import datetime
+from email.policy import default
+
 from odoo import api, fields, models
 from odoo.cli import Command
 from odoo.exceptions import UserError
 from odoo.orm.decorators import ondelete
+from datetime import timedelta
 
 
 class HostelStudents(models.Model):
@@ -60,8 +63,7 @@ class HostelStudents(models.Model):
                                  tracking=True,
                                  help='Partner')
     invoice_count = fields.Integer(string='Invoice Count',compute='_compute_invoice_count',)
-    invoiced_date=fields.Date(default='1010-1-1')
-    next_invoice_date=fields.Date(string='Next Invoice Date',compute='_compute_next_invoice_date',)
+
 
     @api.model_create_multi
     def create(self, vals):
@@ -123,6 +125,7 @@ class HostelStudents(models.Model):
             'view_mode': 'list,form',
             'domain' :[('partner_id','=',self.partner_id.id)]
         }
+
     @api.depends('partner_id')
     def _compute_invoice_count(self):
         """method to compute invoice count"""
@@ -138,12 +141,4 @@ class HostelStudents(models.Model):
         for record in self:
             if record.room_id:
                 raise UserError("Can't delete student with allocated room")
-
-
-    @api.depends('invoiced_date')
-    def _compute_next_invoice_date(self):
-        """method to compute next invoice date"""
-        for record in self:
-            record.next_invoice_date = (record.invoiced_date +
-                                 datetime.timedelta(days=30))
 
