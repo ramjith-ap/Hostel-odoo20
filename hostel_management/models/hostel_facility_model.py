@@ -30,6 +30,3 @@ class HostelFacility(models.Model):
         for record in self:
             if record.monthly_charge <= 0:
                 raise UserError("Please enter a valid monthly charge")
-
-
-

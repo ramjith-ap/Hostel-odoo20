@@ -1,12 +1,10 @@
 # -*- coding: utf-8 -*-
 """Module to represent a hostel room"""
 
+from datetime import date
+import calendar
 from odoo import fields, models, api
 from odoo.tools.safe_eval import datetime
-from odoo.exceptions import UserError
-from datetime import date,timedelta
-from dateutil.relativedelta import relativedelta
-import calendar
 
 
 
@@ -129,56 +127,128 @@ class HostelRoom(models.Model):
 
     def create_invoice_button_action(self):
         """Method to create invoice each students in room"""
-        for record in self:
-            val = record.student_ids.ids
-            for i in val:
-                if self.env['hostel.students'].browse(i).partner_id.id in \
-                        self.env['account.move'].search(
+        if self:
+            for record in self:
+                val = record.student_ids.ids
+                for i in val:
+                    if self.env['hostel.students'].browse(i).partner_id.id in \
+                            self.env['account.move'].search(
                                 [('room_id', '=', self.id)]).partner_id.ids:
-                    # student with id i have invoice
-                    for inv in self.env['account.move'].search(
-                            [('room_id', '=', self.id)]).ids:
-                        if ((self.env['account.move'].browse(
-                                inv).invoice_date).month == datetime.date.
-                                today().month):
-                            # print(calendar.monthrange(date.today().year,
-                            # date.today().month)[1])
-                            pass
-                        #    invoice exist for this month
-                        else:
-                            # no invoice in this month
-                            self.env['account.move'].create({
-                                'partner_id': self.env['hostel.students'].
-                                browse(i).partner_id.id,
-                                'move_type': 'out_invoice',
-                                'room_id': self.id,
-                                'invoice_date': datetime.date.today(),
-                                'invoice_line_ids': [(fields.Command.create({
-                                    'product_id': self.env.ref
-                                    ('hostel_management.rental_product').id,
-                                    'price_unit': record.total_rent}
-                                ))]
-                            })
+                        # student with id i have invoice
+                        for inv in self.env['account.move'].search(
+                                [('room_id', '=', self.id)]).ids:
+                            if ((self.env['account.move'].browse(
+                                    inv).invoice_date).month == datetime.date.
+                                    today().month):
+                                # print(calendar.monthrange(date.today().year,
+                                # date.today().month)[1])
+                                pass
+                            #    invoice exist for this month
+                            else:
+                                # no invoice in this month
+                                invoice=self.env['account.move'].create({
+                                    'partner_id': self.env['hostel.students'].
+                                    browse(i).partner_id.id,
+                                    'move_type': 'out_invoice',
+                                    'room_id': self.id,
+                                    'invoice_date': datetime.date.today(),
+                                    'invoice_line_ids': [
+                                        (fields.Command.create({
+                                            'product_id': self.env.ref
+                                            ('hostel_management.rental_product').id,
+                                            'price_unit': record.total_rent}
+                                        ))]
+                                })
+                                invoice.action_post()
+                                invoice.action_send_and_print
 
-                else:
-                    #  student with id dont have invoice
-                    self.env['account.move'].create({
-                        'partner_id': self.env['hostel.students'].
-                        browse(i).partner_id.id,
-                        'move_type': 'out_invoice',
-                        'room_id': self.id,
-                        'invoice_date': datetime.date.today(),
-                        'invoice_line_ids': [(fields.Command.create({
-                            'product_id': self.env.ref
-                            ('hostel_management.rental_product').id,
-                            'price_unit': record.daily_rent * (
+                    else:
+                        #  student with id dont have invoice
+                        invoice=self.env['account.move'].create({
+                            'partner_id': self.env['hostel.students'].
+                            browse(i).partner_id.id,
+                            'move_type': 'out_invoice',
+                            'room_id': self.id,
+                            'invoice_date': datetime.date.today(),
+                            'invoice_line_ids': [(fields.Command.create({
+                                'product_id': self.env.ref
+                                ('hostel_management.rental_product').id,
+                                'price_unit': record.daily_rent * (
                                         (calendar.monthrange
                                         (date.today().year, date.today().month)[
                                             1]) - self.env[
                                             'hostel.students'].browse(
                                     i).assigned_date.day)}
-                        ))]
-                    })
+                            ))]
+                        })
+                        invoice.action_post()
+                        invoice.action_send_and_print
+        else:
+            print('no self')
+            room = (
+                self.env['hostel.room'].search([('student_ids', '!=', False)]))
+            rooms = room.ids
+            for record in rooms:
+                val = self.env['hostel.room'].browse(record).student_ids.ids
+                for i in val:
+                    if self.env['hostel.students'].browse(i).partner_id.id in \
+                            self.env['account.move'].search(
+                                [('room_id', '=', record)]).partner_id.ids:
+                        # student with id i have invoice
+                        for inv in self.env['account.move'].search(
+                                [('room_id', '=', record)]).ids:
+                            if ((self.env['account.move'].browse(
+                                    inv).invoice_date).month == datetime.date.
+                                    today().month):
+                                # print(calendar.monthrange(date.today().year,
+                                # date.today().month)[1])
+                                pass
+                            #    invoice exist for this month
+                            else:
+                                # no invoice in this month
+                                invoice=self.env['account.move'].create({
+                                    'partner_id': self.env['hostel.students'].
+                                    browse(i).partner_id.id,
+                                    'move_type': 'out_invoice',
+                                    'room_id': record,
+                                    'invoice_date': datetime.date.today(),
+                                    'invoice_line_ids': [
+                                        (fields.Command.create({
+                                            'product_id': self.env.ref
+                                            ('hostel_management.rental_product').id,
+                                            'price_unit': self.env[
+                                                'hostel.room'].browse(
+                                                record).total_rent}
+                                        ))]
+                                })
+                                invoice.action_post()
+                                invoice.action_send_and_print
+
+                    else:
+                        #  student with id dont have invoice
+                        invoice=self.env['account.move'].create({
+                            'partner_id': self.env['hostel.students'].
+                            browse(i).partner_id.id,
+                            'move_type': 'out_invoice',
+                            'room_id': record,
+                            'invoice_date': datetime.date.today(),
+                            'invoice_line_ids': [(fields.Command.create({
+                                'product_id': self.env.ref
+                                ('hostel_management.rental_product').id,
+                                'price_unit': self.env['hostel.room'].browse(
+                                    record).daily_rent * (
+                                                      (calendar.monthrange
+                                                      (date.today().year,
+                                                       date.today().month)[
+                                                          1]) - self.env[
+                                                          'hostel.students'].browse(
+                                                  i).assigned_date.day)}
+                            ))]
+                        })
+                        invoice.action_post()
+                        invoice.action_send_and_print
+
+
 
     def room_invoice_stat_button_action(self):
         """method to  define invoice button action"""

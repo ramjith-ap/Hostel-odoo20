@@ -1,13 +1,8 @@
 # -*- coding: utf-8 -*-
 """This module represent model of hostel students"""
 import datetime
-from email.policy import default
-
 from odoo import api, fields, models
-from odoo.cli import Command
 from odoo.exceptions import UserError
-from odoo.orm.decorators import ondelete
-from datetime import timedelta
 
 
 class HostelStudents(models.Model):
@@ -23,11 +18,12 @@ class HostelStudents(models.Model):
     amount = fields.Float(string='Amount',
                           tracking=True,
                           help='Amount Pending')
-    invoice_status = fields.Selection([('paid', 'Paid'),
+    invoice_status = fields.Selection([('done', 'Done'),
                                        ('pending', 'Pending')],
                                       string=' Invoice Status',
                                       tracking=True,
-                                      help=' Invoice Status')
+                                      help=' Invoice Status',
+                                      compute='_compute_invoice_status')
     dob = fields.Date(string='Date of Birth',
                       tracking=True,
                       default=datetime.date.today(),
@@ -62,7 +58,9 @@ class HostelStudents(models.Model):
                                  ondelete='cascade',
                                  tracking=True,
                                  help='Partner')
-    invoice_count = fields.Integer(string='Invoice Count',compute='_compute_invoice_count',)
+    invoice_count = fields.Integer(string='Invoice Count',
+                                   compute='_compute_invoice_count',)
+    payment_status = fields.Selection([('not paid', 'Not Paid'),('paid','Paid')])
 
 
     @api.model_create_multi
@@ -73,6 +71,14 @@ class HostelStudents(models.Model):
                 val['code'] = (self.env['ir.sequence']
                                        .next_by_code('hostel.student'))
         return super().create(vals)
+
+    @api.depends('partner_id')
+    def _compute_invoice_status(self):
+        """method to compute invoice status"""
+        for record in self:
+         states=self.env['account.move'].search([("name",'!=',False),('partner_id','=',self.partner_id.id)]).mapped("state")
+         if 'draft' in states:
+            record.invoice_status ='pending'
 
     @api.depends('dob')
     def _compute_age(self):
@@ -94,38 +100,6 @@ class HostelStudents(models.Model):
                 name = name +f" -{record.partner_id.name}"
             record.display_name = name
 
-
-
-    def allot_room_button_action(self):
-        """method to  define allot button action"""
-        return {
-            'type': 'ir.actions.act_window',
-            'name': 'Allot Room',
-            'res_model': 'allot.room',
-            'view_mode': 'form',
-            'target': 'new',
-            'context': {'default_student_id':self.id},
-        }
-
-    def vaccate_room_button_action(self):
-        """method to  define vaccate button action"""
-        for record in self:
-            if record.room_id:
-                record.room_id=False
-                record.assigned_date=False
-
-
-
-    def invoice_stat_button_action(self):
-        """method to  define invoice button action"""
-        return {
-            'type': 'ir.actions.act_window',
-            'name': 'Invoice Stat',
-            'res_model': 'account.move',
-            'view_mode': 'list,form',
-            'domain' :[('partner_id','=',self.partner_id.id)]
-        }
-
     @api.depends('partner_id')
     def _compute_invoice_count(self):
         """method to compute invoice count"""
@@ -141,4 +115,32 @@ class HostelStudents(models.Model):
         for record in self:
             if record.room_id:
                 raise UserError("Can't delete student with allocated room")
+
+    def vaccate_room_button_action(self):
+        """method to  define vaccate button action"""
+        for record in self:
+            if record.room_id:
+                record.room_id=False
+                record.assigned_date=False
+
+    def allot_room_button_action(self):
+        """method to  define allot button action"""
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Allot Room',
+            'res_model': 'allot.room',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_student_id':self.id},
+        }
+
+    def invoice_stat_button_action(self):
+        """method to  define invoice button action"""
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Invoice Stat',
+            'res_model': 'account.move',
+            'view_mode': 'list,form',
+            'domain' :[('partner_id','=',self.partner_id.id)]
+        }
 

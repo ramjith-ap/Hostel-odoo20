@@ -40,6 +40,7 @@
                             <field name="assigned_date"/>
                             <field name="room_id"/>
                             <field name="invoice_status"/>
+                            <field name="payment_status"/>
                         </group>
                         <group>
                             <field name="street"
