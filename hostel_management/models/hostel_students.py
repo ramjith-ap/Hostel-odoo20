@@ -60,7 +60,8 @@ class HostelStudents(models.Model):
                                  help='Partner')
     invoice_count = fields.Integer(string='Invoice Count',
                                    compute='_compute_invoice_count',)
-    payment_status = fields.Selection([('not paid', 'Not Paid'),('paid','Paid')])
+    payment_status = fields.Selection([('not paid', 'Not Paid'),('paid','Paid')],compute='_compute_payment_status',)
+    monthly_amount = fields.Monetary(string='Monthly Amount',compute='_compute_monthly_amount')
 
 
     @api.model_create_multi
@@ -76,9 +77,17 @@ class HostelStudents(models.Model):
     def _compute_invoice_status(self):
         """method to compute invoice status"""
         for record in self:
-         states=self.env['account.move'].search([("name",'!=',False),('partner_id','=',self.partner_id.id)]).mapped("state")
-         if 'draft' in states:
-            record.invoice_status ='pending'
+          invoices=(self.env['account.move'].
+                    search([('partner_id','=',record.partner_id.id),
+                            ('move_type','=','out_invoice'),]))
+          counter=0
+          for invoice in invoices:
+            if invoice.state=='draft':
+                  counter+=1
+          if counter>0:
+            record.invoice_status = 'pending'
+          else:
+              record.invoice_status = 'done'
 
     @api.depends('dob')
     def _compute_age(self):
@@ -106,7 +115,8 @@ class HostelStudents(models.Model):
         for record in self:
             record.invoice_count =self.env[
                 'account.move'].search_count([
-                ('partner_id','=',record.partner_id.id)])
+                ('partner_id','=',record.partner_id.id),
+                ('move_type','=','out_invoice'),])
 
 
     @api.ondelete(at_uninstall=False)
@@ -122,6 +132,29 @@ class HostelStudents(models.Model):
             if record.room_id:
                 record.room_id=False
                 record.assigned_date=False
+        
+
+    @api.depends('partner_id')
+    def _compute_payment_status(self):
+        """method to compute payment status"""
+        for record in self:
+            invoices = (self.env['account.move'].
+                        search([('partner_id', '=', record.partner_id.id),
+                                ('move_type', '=','out_invoice'),]))
+            counter = 0
+            for invoice in invoices:
+                if invoice.payment_state != 'paid':
+                    counter += 1
+            if counter > 0:
+                record.payment_status = 'not paid'
+            else:
+                record.payment_status = 'paid'
+
+    @api.depends('room_id')
+    def _compute_monthly_amount(self):
+        """method to compute monthly amount"""
+        for record in self:
+            record.monthly_amount=record.room_id.total_rent
 
     def allot_room_button_action(self):
         """method to  define allot button action"""
@@ -141,6 +174,7 @@ class HostelStudents(models.Model):
             'name': 'Invoice Stat',
             'res_model': 'account.move',
             'view_mode': 'list,form',
-            'domain' :[('partner_id','=',self.partner_id.id)]
+            'domain' :[('partner_id','=',self.partner_id.id),
+                       ('move_type','=','out_invoice'),]
         }
 

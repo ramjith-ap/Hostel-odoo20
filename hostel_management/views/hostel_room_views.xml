@@ -20,6 +20,7 @@
                     <button  name="create_invoice_button_action" type="object" string="Create Invoice"/>
                 </header>
                 <sheet>
+                    <widget name="web_ribbon" title="Cleaning" bg_color="text-bg-danger" invisible="is_cleaning==False"/>
                 <div name="button_box" groups="base.group_user" position="inside" >
                     <button name="room_invoice_stat_button_action" type="object" class="oe_stat_button"
                                     string="Invoices" icon="payments">
@@ -34,6 +35,7 @@
                             <field name="name"/>
                             <field name="type"/>
                             <field name="number_of_beds"/>
+                            <field name="pending_amount"/>
                         </group>
                         <group>
                             <field name="base_rent"/>

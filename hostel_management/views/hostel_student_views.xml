@@ -49,6 +49,7 @@
                             <field name="age"/>
                             <field name="partner_id"
                                    readonly="True" invisible="not id"/>
+                            <field name="monthly_amount"/>
                         </group>
                     </group>
                 </sheet>

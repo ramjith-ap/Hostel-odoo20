@@ -1,6 +1,6 @@
 {
     'name': 'Hostel Management',
-    'depends': ['base', 'mail','sale','account'],
+    'depends': ['base', 'mail','sale','account','base_automation'],
     'description': "New module for managing hostels",
     'version': '20.0.1.0.0',
     'license': 'LGPL-3',
@@ -12,6 +12,7 @@
         'security/ir.access.csv',
         'data/ir_sequence_data.xml',
         'data/product_product_data.xml',
+        'data/ir_actions_server_data.xml',
         'reports/ir_actions_report.xml',
         'data/mail_template.xml',
         'data/ir_cron_data.xml',
@@ -21,6 +22,7 @@
         'views/hostel_leave_request_views.xml',
         'views/hostel_contact_views.xml',
         'views/hostel_invoices_views.xml',
+        'views/hostel_cleaning_service_views.xml',
         'wizard/allot_room_wizard_views.xml',
         'views/hostel_menu.xml'],
     'demo': [

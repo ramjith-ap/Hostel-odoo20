@@ -58,7 +58,7 @@ class HostelRoom(models.Model):
                                   help='Currency ')
     students_count = fields.Integer(string='Number of Students',
                                     compute='_student_count',default=0)
-    total_rent = fields.Monetary(string='Total Rent',
+    total_rent = fields.Integer(string='Total Rent',
                                  compute='_compute_total_rent',
                                  inverse='_inverse_total_rent',)
     invoice_ids=fields.One2many('account.move',
@@ -66,6 +66,9 @@ class HostelRoom(models.Model):
     invoice_count=fields.Integer(string='Invoice Count',
                                  compute='_compute_invoice_count',)
     daily_rent = fields.Integer(compute='_compute_daily_rent')
+    pending_amount = fields.Integer(string='Pending Amount',compute='_compute_pending_amount')
+    cleaning_ids = fields.One2many(comodel_name='cleaning.service',inverse_name='room_id')
+    is_cleaning =fields.Boolean(string='Is Cleaning',default=False,compute='_compute_is_cleaning')
 
 
     @api.model_create_multi
@@ -125,6 +128,32 @@ class HostelRoom(models.Model):
             record.daily_rent = record.total_rent/(calendar.monthrange
             (date.today().year,date.today().month)[1])
 
+    @api.depends('invoice_ids')
+    def _compute_pending_amount(self):
+        for record in self:
+            pending_amounts=((self.env['account.move'].
+             search([('room_id', '=', record.id),
+                     ('move_type', '=', 'out_invoice'),]))
+                      .mapped('amount_residual_signed'))
+            record.pending_amount=sum(pending_amounts)
+
+    @api.depends('cleaning_ids')
+    def _compute_is_cleaning(self):
+            for record in self:
+                cleaning_requests=record.cleaning_ids.room_id.ids
+                requests = (self.env['cleaning.service'].
+                            search([('room_id', 'in', cleaning_requests)]))
+                counter = 0
+                for request in requests:
+                    if request.state == 'assigned':
+                        counter += 1
+                if counter > 0:
+                    record.is_cleaning = True
+                else:
+                    record.is_cleaning = False
+
+
+
     def create_invoice_button_action(self):
         """Method to create invoice each students in room"""
         if self:
@@ -140,8 +169,6 @@ class HostelRoom(models.Model):
                             if ((self.env['account.move'].browse(
                                     inv).invoice_date).month == datetime.date.
                                     today().month):
-                                # print(calendar.monthrange(date.today().year,
-                                # date.today().month)[1])
                                 pass
                             #    invoice exist for this month
                             else:
@@ -160,7 +187,6 @@ class HostelRoom(models.Model):
                                         ))]
                                 })
                                 invoice.action_post()
-                                invoice.action_send_and_print
 
                     else:
                         #  student with id dont have invoice
@@ -182,7 +208,6 @@ class HostelRoom(models.Model):
                             ))]
                         })
                         invoice.action_post()
-                        invoice.action_send_and_print
         else:
             print('no self')
             room = (
@@ -222,7 +247,6 @@ class HostelRoom(models.Model):
                                         ))]
                                 })
                                 invoice.action_post()
-                                invoice.action_send_and_print
 
                     else:
                         #  student with id dont have invoice
@@ -246,7 +270,6 @@ class HostelRoom(models.Model):
                             ))]
                         })
                         invoice.action_post()
-                        invoice.action_send_and_print
 
 
 
