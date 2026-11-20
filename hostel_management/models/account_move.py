@@ -12,10 +12,10 @@ class HostelAccounts(models.Model):
         """method to define new action_post method"""
         for record in self:
             if record.room_id:
-                res= super().action_post()
+                super().action_post()
                 template = self.env.ref(
                     'hostel_management.mail_template_invoice_posted')
-                template.send_mail(self.    id)
-                return res
+                template.send_mail(record.id)
+
             else:
                 return super().action_post()

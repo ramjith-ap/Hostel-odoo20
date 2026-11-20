@@ -33,7 +33,14 @@ class HostelLeaveRequest(models.Model):
     def approve_button_action(self):
         """ approve the leave request """
         for record in self:
+            if record.student_id.room_id:
+                if record.student_id.room_id.students_count - 1 ==0:
+                    self.env['cleaning.service'].create({
+                        'room_id': record.student_id.room_id.id,
+                        'state':'new'
+                    })
             record.status = 'approved'
+
 
 
     def reject_button_action(self):

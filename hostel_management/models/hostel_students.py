@@ -81,13 +81,16 @@ class HostelStudents(models.Model):
                     search([('partner_id','=',record.partner_id.id),
                             ('move_type','=','out_invoice'),]))
           counter=0
-          for invoice in invoices:
-            if invoice.state=='draft':
-                  counter+=1
-          if counter>0:
-            record.invoice_status = 'pending'
+          if not invoices:
+              record.invoice_status = False
           else:
-              record.invoice_status = 'done'
+              for invoice in invoices:
+                if invoice.state=='draft':
+                      counter+=1
+              if counter>0:
+                record.invoice_status = 'pending'
+              else:
+                  record.invoice_status = 'done'
 
     @api.depends('dob')
     def _compute_age(self):
@@ -130,9 +133,14 @@ class HostelStudents(models.Model):
         """method to  define vaccate button action"""
         for record in self:
             if record.room_id:
+                if record.room_id.students_count - 1 ==0:
+                    self.env['cleaning.service'].create({
+                        'room_id': record.room_id.id,
+                        'state':'new'
+                    })
                 record.room_id=False
                 record.assigned_date=False
-        
+
 
     @api.depends('partner_id')
     def _compute_payment_status(self):
@@ -142,13 +150,16 @@ class HostelStudents(models.Model):
                         search([('partner_id', '=', record.partner_id.id),
                                 ('move_type', '=','out_invoice'),]))
             counter = 0
-            for invoice in invoices:
-                if invoice.payment_state != 'paid':
-                    counter += 1
-            if counter > 0:
-                record.payment_status = 'not paid'
+            if not invoices:
+                record.payment_status = False
             else:
-                record.payment_status = 'paid'
+                for invoice in invoices:
+                    if invoice.payment_state != 'paid':
+                        counter += 1
+                if counter > 0:
+                    record.payment_status = 'not paid'
+                else:
+                    record.payment_status = 'paid'
 
     @api.depends('room_id')
     def _compute_monthly_amount(self):
@@ -178,3 +189,11 @@ class HostelStudents(models.Model):
                        ('move_type','=','out_invoice'),]
         }
 
+    def create_portal_users(self):
+        """method to create portal users"""
+        for record in self:
+           self.env['res.users'].create({
+               'name': record.name,
+               'login': record.name,
+               'partner_id':record.partner_id.id
+           })

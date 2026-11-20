@@ -5,7 +5,7 @@
            <field name="name">Monthly Invoice</field>
            <field name="model_id" ref="model_hostel_room"/>
            <field name="state">code</field>
-           <field name="code">model.create_invoice_button_action()</field>
+           <field name="code">model._cron_auto_create_invoice_monthly()</field>
            <field name="user_id" ref="base.user_root"/>
            <field name='interval_number'>1</field>
            <field name='interval_type'>months</field>

@@ -1,6 +1,6 @@
 {
     'name': 'Hostel Management',
-    'depends': ['base', 'mail','sale','account','base_automation'],
+    'depends': ['base', 'mail','sale','account','base_automation',],
     'description': "New module for managing hostels",
     'version': '20.0.1.0.0',
     'license': 'LGPL-3',
