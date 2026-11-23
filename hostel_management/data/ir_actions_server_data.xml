@@ -6,7 +6,7 @@
        <field name="binding_model_id" ref="hostel_management.model_hostel_students"/>
        <field name="binding_view_types">list</field>
        <field name="state">code</field>
-        <field name="code">action = records.create_portal_users()</field>
+       <field name="code">action = records.create_portal_users()</field>
    </record>
     <!-- Automated Action on creation of user -->
     <record id="automated_action_create_portal_user_on_student_creation" model="base.automation">

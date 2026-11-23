@@ -73,5 +73,25 @@
         </field>
     </record>
 
+    <!--    student search view-->
+    <record id="student_search_view" model="ir.ui.view">
+        <field name="name">student search</field>
+        <field name="model">hostel.students</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="gender"/>
+                <filter string="Gender" name="groupby_gender"
+                        context="{'group_by': 'gender'}"/>
+                <filter name="in_room" string="Students in room"
+                        domain="[('room_id','!=',False)]"/>
+                <filter name="invoice_pending" string="Students with pending invoices"
+                        domain="[('invoice_status','=','pending')]"/>
+                <filter name="payment_pending" string="Students with pending payment"
+                        domain="[('payment_status','=','not paid')]"/>
+            </search>
+        </field>
+    </record>
+
 
 </odoo>

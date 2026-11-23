@@ -23,7 +23,8 @@ class HostelStudents(models.Model):
                                       string=' Invoice Status',
                                       tracking=True,
                                       help=' Invoice Status',
-                                      compute='_compute_invoice_status')
+                                      compute='_compute_invoice_status',
+                                      store=True,)
     dob = fields.Date(string='Date of Birth',
                       tracking=True,
                       default=datetime.date.today(),
@@ -60,8 +61,9 @@ class HostelStudents(models.Model):
                                  help='Partner')
     invoice_count = fields.Integer(string='Invoice Count',
                                    compute='_compute_invoice_count',)
-    payment_status = fields.Selection([('not paid', 'Not Paid'),('paid','Paid')],compute='_compute_payment_status',)
+    payment_status = fields.Selection([('not paid', 'Not Paid'),('paid','Paid')],compute='_compute_payment_status',store=True)
     monthly_amount = fields.Monetary(string='Monthly Amount',compute='_compute_monthly_amount')
+    leave_ids = fields.One2many(comodel_name='hostel.leave.request',inverse_name='student_id')
 
 
     @api.model_create_multi
@@ -73,7 +75,7 @@ class HostelStudents(models.Model):
                                        .next_by_code('hostel.student'))
         return super().create(vals)
 
-    @api.depends('partner_id')
+    @api.depends('partner_id.invoice_ids.state')
     def _compute_invoice_status(self):
         """method to compute invoice status"""
         for record in self:
@@ -142,7 +144,7 @@ class HostelStudents(models.Model):
                 record.assigned_date=False
 
 
-    @api.depends('partner_id')
+    @api.depends('partner_id.invoice_ids.payment_state')
     def _compute_payment_status(self):
         """method to compute payment status"""
         for record in self:

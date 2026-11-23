@@ -28,6 +28,10 @@ class HostelLeaveRequest(models.Model):
                                   required=True,default='home visit')
     duration = fields.Integer(string='Duration',required=True,
                               compute='_compute_duration')
+    company_id = fields.Many2one('res.company',
+                                 string='Company',
+                                 default=lambda self: self.env.company,
+                                 help='Company ')
 
 
     def approve_button_action(self):
@@ -69,3 +73,5 @@ class HostelLeaveRequest(models.Model):
         for record in self:
             if record.from_date and record.to_date:
                 record.duration = (record.to_date - record.from_date).days
+
+

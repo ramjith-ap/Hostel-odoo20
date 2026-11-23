@@ -24,7 +24,8 @@
         'views/hostel_invoices_views.xml',
         'views/hostel_cleaning_service_views.xml',
         'wizard/allot_room_wizard_views.xml',
-        'views/hostel_menu.xml'],
+        'views/hostel_menu.xml',
+        'security/groups.xml'],
     'demo': [
         'demo/demo_facilities.xml',
     ]

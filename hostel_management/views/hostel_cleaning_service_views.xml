@@ -15,9 +15,9 @@
             <form>
                 <header>
                     <button name="action_assign_cleaning_service" type="object"
-                            string="Assign"/>
+                            string="Assign" invisible="partner_id"/>
                     <button name="action_done_cleaning" type="object"
-                            string="Done"/>
+                            string="Done" invisible="state == 'done' or not partner_id"/>
                 </header>
                 <sheet>
                     <group>
@@ -45,6 +45,17 @@
                 <field name="partner_id"/>
                 <field name="state"/>
             </list>
+        </field>
+    </record>
+        <!--    cleaning service search view-->
+    <record id="cleaning_search_view" model="ir.ui.view">
+        <field name="name">cleaning search</field>
+        <field name="model">cleaning.service</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="room_id"/>
+                <field name="state"/>
+            </search>
         </field>
     </record>
 </odoo>

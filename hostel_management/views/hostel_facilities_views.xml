@@ -38,5 +38,16 @@
             </list>
         </field>
     </record>
+    <!--    facility search view-->
+    <record id="facility_search_view" model="ir.ui.view">
+        <field name="name">facility search</field>
+        <field name="model">hostel.facility</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="monthly_charge"/>
+            </search>
+        </field>
+    </record>
 
 </odoo>

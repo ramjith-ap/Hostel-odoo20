@@ -40,7 +40,6 @@
                         <group>
                             <field name="base_rent"/>
                             <field name="total_rent"/>
-                            <field name="daily_rent"/>
                             <field name="currency_id"/>
                             <field name="room_facilities_ids"
                                    widget="many2many_tags"
@@ -71,9 +70,13 @@
         <field name="arch" type="xml">
             <search>
                 <field name="number"/>
+                <field name="type"/>
+                <field name="total_rent"/>
                 <field name="number_of_beds"/>
                 <filter string="Bed Count" name="groupby_bedcount"
                         context="{'group_by': 'number_of_beds'}"/>
+                <filter string="Type" name="groupby_type"
+                        context="{'group_by': 'type'}"/>
                 <filter name="available" string="Available Rooms"
                         domain="['|',('status','=','partial'),('status','=','empty')]"/>
             </search>

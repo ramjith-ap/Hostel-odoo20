@@ -11,6 +11,10 @@ class AllotRoom(models.TransientModel):
     student_id=fields.Many2one('hostel.students',string='Student',)
     joining_date = fields.Date(string='Joining Date',required=True,
                                default=fields.Date.today())
+    company_id = fields.Many2one('res.company',
+                                 string='Company',
+                                 default=lambda self: self.env.company,
+                                 help='Company ')
 
 
     def save_button_action(self):
