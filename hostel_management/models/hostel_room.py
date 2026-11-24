@@ -19,7 +19,7 @@ class HostelRoom(models.Model):
     number = fields.Char(string='Number',
                               tracking=True,
                               default=lambda self: ('New'),
-                              help='Room Number',readonly=True)
+                              help='Room Number')
     type = fields.Selection([('single','Single'),('double','Double')],
                             string='Type', tracking=True,required=True,
                             help='Room Type')

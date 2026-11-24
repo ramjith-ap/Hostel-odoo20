@@ -1,8 +1,8 @@
 id,name,model_id,group_id/id,operation,domain
-hostel_facilities,hostel_facilities,hostel.facility,group_hostel_warden,crud,
-hostel_students,hostel_students,hostel.students,group_hostel_warden,crud,
-hostel_rooms,hostel_rooms,hostel.room,group_hostel_warden,crud,
-hostel_leave_request,hostel_leave_request,hostel.leave.request,group_hostel_warden,crud,
+hostel_facilities,hostel_facilities,hostel.facility,group_hostel_warden,crud,"[('company_id','in',company_ids)]"
+hostel_students,hostel_students,hostel.students,group_hostel_warden,crud,"[('company_id','in',company_ids)]"
+hostel_rooms,hostel_rooms,hostel.room,group_hostel_warden,crud,"[('company_id','in',company_ids)]"
+hostel_leave_request,hostel_leave_request,hostel.leave.request,group_hostel_warden,crud,"[('company_id','in',company_ids)]"
 hostel_allot_room,hostel_allot_room,allot.room,group_hostel_warden,crud,"[('company_id','in',company_ids)]"
 hostel_cleaning_service_warden,hostel_cleaning_service_warden,cleaning.service,group_hostel_warden,crud,"[('company_id','in',company_ids)]"
 hostel_cleaning_service_staff,hostel_cleaning_service_staff,cleaning.service,group_hostel_staff,ru,"[('company_id','in',company_ids),'|',('partner_id.user_id','=',user.id),('partner_id','=',False)]"

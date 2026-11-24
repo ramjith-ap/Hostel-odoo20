@@ -13,7 +13,7 @@ class HostelStudents(models.Model):
     _inherits = {'res.partner': 'partner_id'}
 
     code = fields.Char(string='Code', default=lambda self: ('New'),
-                       tracking=True, readonly=True,copy=False)
+                       tracking=True,copy=False)
 
     amount = fields.Float(string='Amount',
                           tracking=True,
@@ -36,7 +36,6 @@ class HostelStudents(models.Model):
                          help='Age (Auto-Calculated from dob)')
     room_id = fields.Many2one('hostel.room',
                               string='Room',
-                              readonly=True,
                               tracking=True,copy=False,
                               help='Room where this student belongs to',
                               ondelete='set null',)
@@ -46,8 +45,7 @@ class HostelStudents(models.Model):
                               help='Gender of student')
     assigned_date = fields.Date(string='Assigned Date',
                               tracking=True,
-                              help='Date of Joining',
-                                readonly=True,)
+                              help='Date of Joining')
     company_id = fields.Many2one('res.company',
                                  string='Company',
                                  default=lambda self: self.env.company,
