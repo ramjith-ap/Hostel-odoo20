@@ -9,6 +9,7 @@
     'installable': True,
     'auto_install': False,
     'data': [
+        'security/groups.xml',
         'security/ir.access.csv',
         'data/ir_sequence_data.xml',
         'data/product_product_data.xml',
@@ -24,8 +25,7 @@
         'views/hostel_invoices_views.xml',
         'views/hostel_cleaning_service_views.xml',
         'wizard/allot_room_wizard_views.xml',
-        'views/hostel_menu.xml',
-        'security/groups.xml'],
+        'views/hostel_menu.xml'],
     'demo': [
         'demo/demo_facilities.xml',
     ]

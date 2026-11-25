@@ -19,3 +19,4 @@ class HostelAccounts(models.Model):
 
             else:
                 return super().action_post()
+

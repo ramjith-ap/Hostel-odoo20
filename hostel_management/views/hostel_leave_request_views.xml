@@ -4,11 +4,11 @@
     <record id="hostel_leave_request_view_action" model="ir.actions.act_window">
         <field name="name">Leave request</field>
         <field name="res_model">hostel.leave.request</field>
-        <field name="view_mode">list,form,kanban</field>
+        <field name="view_mode">list,form,kanban,calendar</field>
     </record>
 
 
-    <!--   facility form view-->
+    <!--   leave request form view-->
     <record id="hostel_leave_request_view_form" model="ir.ui.view">
         <field name="name">hostel.leave.request.form</field>
         <field name="model">hostel.leave.request</field>
@@ -52,6 +52,18 @@
             </list>
         </field>
     </record>
+
+<!--    calendar view-->
+            <record id="leave_request_calendar_view" model="ir.ui.view">
+            <field name="name">leave.request.calendar.view</field>
+            <field name="model">hostel.leave.request</field>
+            <field name="priority" eval="2"/>
+            <field name="arch" type="xml">
+                <calendar create="1"  date_start="from_date" date_stop= 'to_date' quick_create="0" event_open_popup="true">
+                    <field name="student_id" avatar_field="avatar_128"/>
+                </calendar>
+            </field>
+        </record>
 
 
 </odoo>

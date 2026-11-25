@@ -53,12 +53,12 @@ class HostelLeaveRequest(models.Model):
             record.status = 'rejected'
 
 
-    # @api.constrains('from_date')
-    # def _check_from_date(self):
-    #     """method to check if from date is less than today"""
-    #     for record in self:
-    #         if record.from_date < fields.Date.today():
-    #             raise UserError("Please enter a valid from date")
+    @api.constrains('from_date')
+    def _check_from_date(self):
+        """method to check if from date is less than today"""
+        for record in self:
+            if record.from_date < fields.Date.today():
+                raise UserError("Please enter a valid from date")
 
     @api.constrains('to_date')
     def _check_to_date(self):

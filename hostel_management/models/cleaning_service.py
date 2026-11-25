@@ -2,11 +2,11 @@
 """module to represent cleaning service"""
 from odoo import models,fields
 
-
 class CleaningService(models.Model):
     """Class to represent cleaning service"""
     _name = 'cleaning.service'
     _description = 'Cleaning Service'
+    _inherit = ['mail.activity.mixin','mail.thread']
 
     room_id = fields.Many2one(comodel_name='hostel.room',string='Room',
                               required=True,help="Room number  to clean")
@@ -24,9 +24,17 @@ class CleaningService(models.Model):
     def action_assign_cleaning_service(self):
         """Function to assign cleaning service"""
         for record in self:
-            record.partner_id = self.env.user.partner_id
+            record.room_id.sudo().activity_schedule(
+                activity_type_id=4,
+                summary='Clean Room',
+                user_id=self.env.user.id,
+            )
+
+
+
 
     def action_done_cleaning(self):
         """Function to declare action for done button"""
         for record in self:
             record.state = 'done'
+

@@ -7,3 +7,4 @@ from . import hostel_leave_request
 from . import res_partner
 from . import account_move
 from . import cleaning_service
+from. import account_payment
