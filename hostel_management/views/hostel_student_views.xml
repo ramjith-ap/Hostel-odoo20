@@ -29,7 +29,7 @@
                     <field name="image_1920" widget="contact_image"
                            class="oe_avatar"/>
                     <h1>
-                        <field name="code"/>
+                        <field name="code" readonly="True"/>
                     </h1>
                     <group>
                         <group>
@@ -38,7 +38,7 @@
                             <field name="phone"/>
                             <field name="gender"/>
                             <field name="assigned_date"/>
-                            <field name="room_id"/>
+                            <field name="room_id" readonly="True"/>
                             <field name="invoice_status"/>
                             <field name="payment_status"/>
                         </group>

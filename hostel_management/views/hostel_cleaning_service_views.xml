@@ -15,15 +15,15 @@
             <form>
                 <header>
                     <button name="action_assign_cleaning_service" type="object"
-                            string="Assign" invisible="partner_id"/>
+                            string="Assign" invisible="user_id"/>
                     <button name="action_done_cleaning" type="object"
-                            string="Done" invisible="state == 'done' or not partner_id"/>
+                            string="Done" invisible="state == 'done' or not user_id"/>
                 </header>
                 <sheet>
                     <group>
                     <group>
                         <field name="room_id"/>
-                        <field name="partner_id"/>
+                        <field name="user_id"/>
                     </group>
                     <group>
                         <field name="start_time"/>
@@ -42,7 +42,7 @@
         <field name="arch" type="xml">
             <list>
                 <field name="room_id"/>
-                <field name="partner_id"/>
+                <field name="user_id"/>
                 <field name="state"/>
             </list>
         </field>

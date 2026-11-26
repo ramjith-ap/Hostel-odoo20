@@ -21,9 +21,10 @@
         'views/hostel_room_views.xml',
         'views/hostel_student_views.xml',
         'views/hostel_leave_request_views.xml',
-        'views/hostel_contact_views.xml',
-        'views/hostel_invoices_views.xml',
+        'views/res_partner_views.xml',
+        'views/account_move_views.xml',
         'views/hostel_cleaning_service_views.xml',
+        'views/res_config_settings_views.xml',
         'wizard/allot_room_wizard_views.xml',
         'views/hostel_menu.xml'],
     'demo': [

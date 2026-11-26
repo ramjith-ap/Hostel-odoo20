@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 """This module represent a model for a hostel facility leave request"""
+import datetime
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
@@ -37,12 +38,31 @@ class HostelLeaveRequest(models.Model):
     def approve_button_action(self):
         """ approve the leave request """
         for record in self:
+            cleaning_tolerance = self.env['ir.config_parameter'].sudo().get_int(
+                'hostel_settings.cleaning_tolerance')
+            cleaning_reqs = self.env['cleaning.service'].search(
+                [('room_id', '=', record.student_id.room_id.id)])
             if record.student_id.room_id:
                 if record.student_id.room_id.students_count - 1 ==0:
-                    self.env['cleaning.service'].create({
-                        'room_id': record.student_id.room_id.id,
-                        'state':'new'
-                    })
+                    if cleaning_reqs:
+                        last_cleaned = max(
+                            cleaning_reqs.mapped('start_time')).date()
+                        next_clean = last_cleaned + datetime.timedelta(
+                            days=cleaning_tolerance)
+                        if next_clean < fields.Date.today():
+                            self.env['cleaning.service'].create({
+                                'room_id': record.student_id.room_id.id,
+                                'state':'new',
+                                'start_time':fields.Date.today()
+                            })
+                        else:
+                            print('no cleaning req')
+                    else:
+                        self.env['cleaning.service'].create({
+                            'room_id': record.student_id.room_id.id,
+                            'state': 'new',
+                            'start_time': fields.Date.today()
+                        })
             record.status = 'approved'
 
 
@@ -52,6 +72,14 @@ class HostelLeaveRequest(models.Model):
         for record in self:
             record.status = 'rejected'
 
+
+
+    @api.depends('from_date','to_date')
+    def _compute_duration(self):
+        """method to compute duration"""
+        for record in self:
+            if record.from_date and record.to_date:
+                record.duration = (record.to_date - record.from_date).days
 
     @api.constrains('from_date')
     def _check_from_date(self):
@@ -66,12 +94,5 @@ class HostelLeaveRequest(models.Model):
         for record in self:
             if record.to_date < record.from_date:
                 raise UserError("Please enter a valid end date")
-
-    @api.depends('from_date','to_date')
-    def _compute_duration(self):
-        """method to compute duration"""
-        for record in self:
-            if record.from_date and record.to_date:
-                record.duration = (record.to_date - record.from_date).days
 
 

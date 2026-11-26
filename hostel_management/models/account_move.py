@@ -18,5 +18,4 @@ class HostelAccounts(models.Model):
                 template.send_mail(record.id)
 
             else:
-                return super().action_post()
-
+                super().action_post()

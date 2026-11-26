@@ -59,9 +59,14 @@ class HostelStudents(models.Model):
                                  help='Partner')
     invoice_count = fields.Integer(string='Invoice Count',
                                    compute='_compute_invoice_count',)
-    payment_status = fields.Selection([('not paid', 'Not Paid'),('paid','Paid')],compute='_compute_payment_status',store=True)
-    monthly_amount = fields.Monetary(string='Monthly Amount',compute='_compute_monthly_amount')
-    leave_ids = fields.One2many(comodel_name='hostel.leave.request',inverse_name='student_id')
+    payment_status = fields.Selection(selection=[('not paid', 'Not Paid'),
+                                                 ('paid','Paid')],
+                                      compute='_compute_payment_status',
+                                      store=True)
+    monthly_amount = fields.Monetary(string='Monthly Amount',
+                                     compute='_compute_monthly_amount')
+    leave_ids = fields.One2many(comodel_name='hostel.leave.request',
+                                inverse_name='student_id')
 
 
     @api.model_create_multi
@@ -77,20 +82,20 @@ class HostelStudents(models.Model):
     def _compute_invoice_status(self):
         """method to compute invoice status"""
         for record in self:
-          invoices=(self.env['account.move'].
-                    search([('partner_id','=',record.partner_id.id),
-                            ('move_type','=','out_invoice'),]))
-          counter=0
-          if not invoices:
-              record.invoice_status = False
-          else:
-              for invoice in invoices:
-                if invoice.state=='draft':
-                      counter+=1
-              if counter>0:
-                record.invoice_status = 'pending'
-              else:
-                  record.invoice_status = 'done'
+            invoices = (self.env['account.move'].
+                        search([('partner_id', '=', record.partner_id.id),
+                                ('move_type', '=', 'out_invoice'), ]))
+            counter = 0
+            if not invoices:
+                record.invoice_status = False
+            else:
+                for invoice in invoices:
+                    if invoice.state == 'draft':
+                        counter += 1
+                if counter > 0:
+                    record.invoice_status = 'pending'
+                else:
+                    record.invoice_status = 'done'
 
     @api.depends('dob')
     def _compute_age(self):
@@ -132,12 +137,31 @@ class HostelStudents(models.Model):
     def vaccate_room_button_action(self):
         """method to  define vaccate button action"""
         for record in self:
+            cleaning_tolerance = (self.env['ir.config_parameter'].sudo().
+                                  get_int('hostel_settings.cleaning_tolerance'))
+            cleaning_reqs=(self.env['cleaning.service'].
+                           search([('room_id','=',record.room_id.id)]))
             if record.room_id:
                 if record.room_id.students_count - 1 ==0:
-                    self.env['cleaning.service'].create({
-                        'room_id': record.room_id.id,
-                        'state':'new'
-                    })
+                    if cleaning_reqs:
+                        last_cleaned = max(
+                            cleaning_reqs.mapped('start_time')).date()
+                        next_clean = last_cleaned + datetime.timedelta(
+                            days=cleaning_tolerance)
+                        if next_clean < fields.Date.today():
+                            self.env['cleaning.service'].create({
+                                'room_id': record.room_id.id,
+                                'state': 'new',
+                                'start_time': fields.Date.today(),
+                            })
+                        else:
+                            print('no cleaning req')
+                    else:
+                        self.env['cleaning.service'].create({
+                            'room_id': record.room_id.id,
+                            'state': 'new',
+                            'start_time': fields.Date.today(),
+                        })
                 record.room_id=False
                 record.assigned_date=False
 
@@ -192,8 +216,8 @@ class HostelStudents(models.Model):
     def create_portal_users(self):
         """method to create portal users"""
         for record in self:
-           self.env['res.users'].create({
-               'name': record.name,
-               'login': record.name,
-               'partner_id':record.partner_id.id
-           })
+            self.env['res.users'].create({
+                'name': record.name,
+                'login': record.name,
+                'partner_id': record.partner_id.id
+            })

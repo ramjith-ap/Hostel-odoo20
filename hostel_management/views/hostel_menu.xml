@@ -7,6 +7,7 @@
     <menuitem id="hostel_invoices_menu" name="Invoices" parent="hostel_menu" action="hostel_invoice_view_action"/>
     <menuitem id="hostel_rooms_menu" name="Rooms" parent="hostel_menu_root" action="hostel_rooms_view_action"/>
     <menuitem id="hostel_configuration_menu" name="Configuration" parent="hostel_menu_root"/>
+    <menuitem id="hostel_settings_menu" name="Settings" parent="hostel_configuration_menu" action="hostel_settings_view_action"/>
     <menuitem id="hostel_facility_menu" name="Facilities" parent="hostel_configuration_menu" action="hostel_facility_view_action"/>
     <menuitem id="hostel_leave_request_menu" name="Leave Request" parent="hostel_configuration_menu" action="hostel_leave_request_view_action"/>
     <menuitem id="hostel_cleaning_servcie_menu" name="Cleaning Service" parent="hostel_configuration_menu" action="hostel_cleaning_service_view_action"/>

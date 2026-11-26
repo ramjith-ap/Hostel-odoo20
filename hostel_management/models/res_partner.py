@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-
 """module to  extend partner model """
 from odoo import fields, models
 class HostelContacts(models.Model):
