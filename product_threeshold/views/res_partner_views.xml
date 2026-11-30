@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--  Partner form view Inherit -->
+    <record id="res_partner_view_inherit" model="ir.ui.view">
+        <field name="name">res.partner.view.form.inherit.product.threeshold</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="product_ids" widget="many2many_tags" invisible="not is_product_threeshold"/>
+                <field name="is_product_threeshold" invisible="1"/>
+                <button name="action_recalculate" string="Recalculate" type="object" invisible="not is_product_threeshold"/>
+                <button name="action_add_so" string="Add SO" type="object" invisible="not is_product_threeshold"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
