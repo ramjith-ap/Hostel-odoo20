@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--  sale order form view Inherit -->
+    <record id="sale_order_view_inherit" model="ir.ui.view">
+        <field name="name">sale.order.view.form.inherit.sale.order.payment</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_cancel']" position="after">
+                <button name="action_pay_button" string="Pay" type="object" class="btn-success px-2"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -7,8 +7,10 @@
         <field name="inherit_id" ref="account.view_move_form"/>
         <field name="arch" type="xml">
             <xpath expr="//button[@name='button_draft']" position="after">
-                <button name="action_create_po" string="Create PO" type="object"/>
+                <button name="action_create_po" string="Create PO" type="object" invisible="is_source_po"/>
+                <field name="is_source_po" invisible="1"/>
             </xpath>
+
         </field>
     </record>
 </odoo>
