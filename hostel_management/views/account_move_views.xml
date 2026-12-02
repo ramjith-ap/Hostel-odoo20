@@ -4,7 +4,7 @@
         <field name="name">Invoices</field>
         <field name="res_model">account.move</field>
         <field name="view_mode">list,form,kanban</field>
-        <field name="domain">[('partner_id.student_ids','!=',False )]</field>
+        <field name="domain">['&amp;',('partner_id.student_ids','!=',False ),('move_type','=','out_invoice')]</field>
     </record>
 
 </odoo>

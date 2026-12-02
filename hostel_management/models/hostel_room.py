@@ -34,7 +34,8 @@ class HostelRoom(models.Model):
     room_facilities_ids = fields.Many2many('hostel.facility',
                                            string='Facilities',
                                            tracking=True,
-                                           help='Facility Used in room')
+                                           help='Facility Used in room',
+                                           check_company=True)
     status = fields.Selection([('empty', 'Empty'),
                                ('partial', 'Partial'),
                                ('full', 'Full')],
@@ -158,24 +159,20 @@ class HostelRoom(models.Model):
     def create_invoice_button_action(self):
         """Method to create invoice each students in room"""
         for record in self:
-            val = record.student_ids.ids
-            for i in val:
-                if self.env['hostel.students'].browse(i).partner_id.id in \
-                        self.env['account.move'].search(
-                            [('room_id', '=', record.id)]).partner_id.ids:
-                    # student with id i have invoice
-                    for inv in self.env['account.move'].search(
-                            [('room_id', '=', record.id)]).ids:
-                        if ((self.env['account.move'].browse(
-                                inv).invoice_date).month == datetime.date.
-                                today().month):
+            invoices=(self.env['account.move'].
+                      search([('room_id', '=', record.id)]))
+            for student in record.student_ids:
+                if student.id in invoices.partner_id.student_ids.ids:
+                    # student  have invoice
+                    for inv in (invoices.filtered
+                        (lambda x: x.partner_id == student.partner_id)):
+                        if (inv.invoice_date.month == datetime.date.today().month):
                             pass
-                        #    invoice exist for this month
+                           #    invoice exist for this month
                         else:
-                            # no invoice in this month
+                        # no invoice in this month
                             invoice=self.env['account.move'].create({
-                                'partner_id': self.env['hostel.students'].
-                                browse(i).partner_id.id,
+                                'partner_id':student.partner_id.id,
                                 'move_type': 'out_invoice',
                                 'room_id': record.id,
                                 'invoice_date': datetime.date.today(),
@@ -191,8 +188,7 @@ class HostelRoom(models.Model):
                 else:
                     #  student with id dont have invoice
                     invoice=self.env['account.move'].create({
-                        'partner_id': self.env['hostel.students'].
-                        browse(i).partner_id.id,
+                        'partner_id':student.partner_id.id,
                         'move_type': 'out_invoice',
                         'room_id': record.id,
                         'invoice_date': datetime.date.today(),
@@ -202,9 +198,7 @@ class HostelRoom(models.Model):
                             'price_unit': record.daily_rent * (
                                     (calendar.monthrange
                                     (date.today().year, date.today().month)[
-                                        1]) - self.env[
-                                        'hostel.students'].browse(
-                                i).assigned_date.day)}
+                                        1]) - student.assigned_date.day)}
                         ))]
                     })
                     invoice.action_post()

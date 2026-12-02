@@ -14,6 +14,7 @@
         'data/ir_sequence_data.xml',
         'data/product_product_data.xml',
         'data/ir_actions_server_data.xml',
+        'data/mail_activity_type_data.xml',
         'reports/ir_actions_report.xml',
         'data/mail_template.xml',
         'data/ir_cron_data.xml',

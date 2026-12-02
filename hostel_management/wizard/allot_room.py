@@ -7,7 +7,8 @@ class AllotRoom(models.TransientModel):
     _description = 'Allot Room'
 
     room_id = fields.Many2one('hostel.room',string='Room',
-                              domain=[('status', '!=', 'full')],required=True)
+                              domain=[('status', '!=', 'full')],required=True,
+                              check_company=True)
     student_id=fields.Many2one('hostel.students',string='Student',)
     joining_date = fields.Date(string='Joining Date',required=True,
                                default=fields.Date.today())

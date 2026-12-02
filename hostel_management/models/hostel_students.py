@@ -85,17 +85,14 @@ class HostelStudents(models.Model):
             invoices = (self.env['account.move'].
                         search([('partner_id', '=', record.partner_id.id),
                                 ('move_type', '=', 'out_invoice'), ]))
-            counter = 0
             if not invoices:
                 record.invoice_status = False
             else:
-                for invoice in invoices:
-                    if invoice.state == 'draft':
-                        counter += 1
-                if counter > 0:
-                    record.invoice_status = 'pending'
-                else:
+                if (
+                len(invoices.filtered(lambda r: r.state == 'draft'))) == 0:
                     record.invoice_status = 'done'
+                else:
+                    record.invoice_status = 'pending'
 
     @api.depends('dob')
     def _compute_age(self):
@@ -169,21 +166,21 @@ class HostelStudents(models.Model):
     @api.depends('partner_id.invoice_ids.payment_state')
     def _compute_payment_status(self):
         """method to compute payment status"""
+
         for record in self:
             invoices = (self.env['account.move'].
                         search([('partner_id', '=', record.partner_id.id),
                                 ('move_type', '=','out_invoice'),]))
-            counter = 0
             if not invoices:
                 record.payment_status = False
             else:
-                for invoice in invoices:
-                    if invoice.payment_state != 'paid':
-                        counter += 1
-                if counter > 0:
-                    record.payment_status = 'not paid'
+                if(len(invoices.filtered
+                           (lambda r: r.payment_state != 'paid')
+                       ))==0:
+                     record.payment_status = 'paid'
                 else:
-                    record.payment_status = 'paid'
+                    record.payment_status = 'not paid'
+
 
     @api.depends('room_id')
     def _compute_monthly_amount(self):
@@ -206,7 +203,7 @@ class HostelStudents(models.Model):
         """method to  define invoice button action"""
         return {
             'type': 'ir.actions.act_window',
-            'name': 'Invoice Stat',
+            'name': 'Invoices',
             'res_model': 'account.move',
             'view_mode': 'list,form',
             'domain' :[('partner_id','=',self.partner_id.id),

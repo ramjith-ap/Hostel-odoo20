@@ -33,11 +33,11 @@
                     </h1>
                     <group>
                         <group>
-                            <field name="name"/>
+                            <field name="name" readonly="True"/>
                             <field name="email"/>
                             <field name="phone"/>
                             <field name="gender"/>
-                            <field name="assigned_date"/>
+                            <field name="assigned_date" readonly="True"/>
                             <field name="room_id" readonly="True"/>
                             <field name="invoice_status"/>
                             <field name="payment_status"/>
@@ -50,6 +50,7 @@
                             <field name="partner_id"
                                    readonly="True" invisible="not id"/>
                             <field name="monthly_amount"/>
+                            <field name="company_id"/>
                         </group>
                     </group>
                 </sheet>

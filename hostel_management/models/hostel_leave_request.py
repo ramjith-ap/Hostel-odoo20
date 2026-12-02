@@ -11,11 +11,13 @@ class HostelLeaveRequest(models.Model):
     _description = 'Hostel Leave Request'
     _rec_name = 'student_id'
     _inherit = ['mail.thread', 'mail.activity.mixin']
+    _check_company_auto = True
 
 
 
     student_id = fields.Many2one('hostel.students',string='Student',
-                                 required=True,ondelete='cascade')
+                                 required=True,ondelete='cascade',
+                                 check_company=True)
     from_date = fields.Date(string='From Date',required=True,
                             default=fields.Date.today())
     to_date = fields.Date(string='To Date',required=True,
@@ -26,7 +28,7 @@ class HostelLeaveRequest(models.Model):
     leave_type = fields.Selection([('home visit','Home Visit'),
                                    ('medical','Medical'),('personal','Personal')
                                       ,('other','Other')],string='Type',
-                                  required=True,default='home visit')
+                                  required=True,default='home visit',)
     duration = fields.Integer(string='Duration',required=True,
                               compute='_compute_duration')
     company_id = fields.Many2one('res.company',

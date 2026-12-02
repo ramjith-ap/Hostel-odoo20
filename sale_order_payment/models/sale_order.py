@@ -1,38 +1,35 @@
 # -*- coding: utf-8 -*-
 """ Sale Order Payment Model """
-from odoo import api, fields, models
+from odoo import  fields, models
 class SaleOrderPayment(models.Model):
+    """ Class to represent a sale order payment """
     _inherit = 'sale.order'
+    payment_count=fields.Integer(string='Payment Count',
+                                 compute='_compute_payment_count')
 
     def action_pay_button(self):
+        """method to pay the sale order"""
         for record in self:
             inv=record.invoice_ids
-        action_register_payment = inv.action_register_payment()
-        wizard = self.env[action_register_payment['res_model']].with_context(
-            action_register_payment['context']).create({})
-        wizard.action_create_payments()
-        print(wizard)
-        print(wizard.line_ids)
-        print('end')
-        print(inv.invoice_line_ids)
-        print(inv.line_ids)
-        print(inv.transaction_ids)
+            wizard = self.env['account.payment.register'].with_context(
+                active_model='account.move',
+                active_ids=inv.ids,).create({})
+            wizard.action_create_payments()
 
+    def action_payments_stat_button(self):
+        """method to show the payments """
+        for record in self:
+            return {
+                'type': 'ir.actions.act_window',
+                'name': 'Payments',
+                'res_model': 'account.payment',
+                'view_mode': 'list,form',
+                'domain': [('id', 'in',
+                            record.invoice_ids.reconciled_payment_ids.ids)]
+            }
 
-
-
-
-
-
-
-        # for record in self:
-        #     inv=record.invoice_ids.id
-        #     print(inv)
-        #     self.env['account.payment.register'].action_create_payments(inv)
-        #     print(record.invoice_ids.state)
-
-
-
-
-
-
+    def _compute_payment_count(self):
+        """method to calculate the number of payments"""
+        for record in self:
+            payments=record.invoice_ids.reconciled_payment_ids
+            record.payment_count=len(payments)

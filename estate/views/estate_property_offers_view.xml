@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="estate_property_offer_view" model="ir.ui.view">
+        <field name="name">estate.properties.offer.view</field>
+        <field name="model">property.offers</field>
+        <field name="arch" type="xml">
+            <list string="Property offers" editable="bottom" decoration-danger="status=='rejected'"
+                  decoration-success="status=='accepted'">
+                <field name="price"/>
+                <!--                <field name="status" />-->
+                <field name="partner_id"/>
+                <field name="deadline_offer"/>
+                <field name="validity"/>
+                <button name="accept_offer_action" type="object" icon="fa-check" invisible="status=='accepted'"/>
+                <button name="refuse_offer_action" type="object" icon="fa fa-gavel" invisible="status=='rejected'"/>
+
+            </list>
+        </field>
+    </record>
+
+
+
+
+
+
+</odoo>

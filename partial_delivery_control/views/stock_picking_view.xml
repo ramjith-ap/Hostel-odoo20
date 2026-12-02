@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--  stock picking form view Inherit -->
+    <record id="stock_picking_view_inherit" model="ir.ui.view">
+        <field name="name">stock.picking.view.form.inherit.partial.delivery</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_cancel']" position="after">
+                <button name="test_allow_partial" string="SHOW" type="object"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="to_clean_activity_data" model="mail.activity.type">
+            <field name="name">To Clean</field>
+            <field name="category">default</field>
+            <field name="summary">clean room</field>
+            <field name="icon">check</field>
+        </record>
+    </data>
+</odoo>
