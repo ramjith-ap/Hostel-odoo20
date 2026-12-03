@@ -7,8 +7,15 @@
         <field name="inherit_id" ref="stock.view_picking_form"/>
         <field name="arch" type="xml">
             <xpath expr="//button[@name='action_cancel']" position="after">
-                <button name="test_allow_partial" string="SHOW" type="object"/>
+                <button name="action_approve" string="Approve" type="object" invisible="state != 'to_review' or not is_approver" class="btn-primary"/>
+            </xpath>
+            <xpath expr="//button[@name='action_cancel']" position="after">
+                <field name="is_approver" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@name='button_validate']" position="attributes">
+                <attribute name="invisible" add="state == 'to_review'" separator="or"/>
             </xpath>
         </field>
     </record>
+
 </odoo>

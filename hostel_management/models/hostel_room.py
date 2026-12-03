@@ -215,5 +215,5 @@ class HostelRoom(models.Model):
             'name': 'Invoice Stat',
             'res_model': 'account.move',
             'view_mode': 'list,form',
-            'domain' :[('room_id','=',self.id)]
+            'domain': [('room_id','=',self.id)]
             }
