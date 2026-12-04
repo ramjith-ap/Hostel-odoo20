@@ -7,12 +7,11 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//button[@name='action_cancel']" position="after">
-                <button  string="Create Task"/>
+                <button name="action_create_task" string="Create Task" type="object" invisible="state !='sale'" />
             </xpath>
             <xpath expr="//field[@name='order_line']//list//field[@name='tax_ids']" position="before">
                 <field name="milestone"/>
             </xpath>
-
         </field>
     </record>
 </odoo>

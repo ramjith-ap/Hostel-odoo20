@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Milestone Task',
-    'depends': ['base','sale'],
+    'depends': ['base','sale','project'],
     'description': "Milestone task creation",
     'version': '20.0.1.0.0',
     'license': 'LGPL-3',
