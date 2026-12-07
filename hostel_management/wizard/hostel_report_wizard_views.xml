@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+ <record id="hostel_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Reports</field>
+        <field name="res_model">hostel.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+
+<!--form view of wizard-->
+      <record id="hostel_report_wizard_view_form" model="ir.ui.view">
+        <field name="name">hostel.report.form</field>
+        <field name="model">hostel.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="room_id"/>
+                    <field name="student_id"/>
+                </group>
+                <footer>
+                    <button name="action_save" type="object" string="Save"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+
+</odoo>

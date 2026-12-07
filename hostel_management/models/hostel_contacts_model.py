@@ -1,7 +1,4 @@
-# -*- coding: utf-8 -*-
-
-"""module to  extend partner model """
-from odoo import fields, models
+from odoo import api, fields, models
 class HostelContacts(models.Model):
     """A class to extend contact model"""
     _inherit = 'res.partner'

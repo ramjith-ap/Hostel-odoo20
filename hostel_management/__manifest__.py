@@ -15,6 +15,7 @@
         'data/product_product_data.xml',
         'data/ir_actions_server_data.xml',
         'data/mail_activity_type_data.xml',
+        'reports/report_hostel_room_template.xml',
         'reports/ir_actions_report.xml',
         'data/mail_template.xml',
         'data/ir_cron_data.xml',
@@ -27,7 +28,8 @@
         'views/hostel_cleaning_service_views.xml',
         'views/res_config_settings_views.xml',
         'wizard/allot_room_wizard_views.xml',
-        'views/hostel_menu.xml'],
+        'views/hostel_menu.xml',
+        'wizard/hostel_report_wizard_views.xml',],
     'demo': [
         'demo/demo_facilities.xml',
     ]

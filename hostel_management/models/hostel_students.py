@@ -166,7 +166,6 @@ class HostelStudents(models.Model):
     @api.depends('partner_id.invoice_ids.payment_state')
     def _compute_payment_status(self):
         """method to compute payment status"""
-
         for record in self:
             invoices = (self.env['account.move'].
                         search([('partner_id', '=', record.partner_id.id),

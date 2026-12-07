@@ -1,6 +1,3 @@
-# -*- coding: utf-8 -*-
-
-"""module hostel_account_model"""
 from odoo import fields, models
 class HostelAccounts(models.Model):
     """model to extend account_move and add new fields and overwrite method inside it"""
@@ -10,8 +7,8 @@ class HostelAccounts(models.Model):
 
     def action_post(self):
         """method to define new action_post method"""
-        res= super().action_post()
         template = self.env.ref(
             'hostel_management.mail_template_invoice_posted')
         template.send_mail(self.id)
-        return res
+
+        return super().action_post()

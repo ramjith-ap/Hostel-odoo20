@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="action_reportt_demo_order" model="ir.actions.report">
+    <record id="report_order_invoice" model="ir.actions.report">
         <field name="name">invoice </field>
         <field name="model">account.move</field>
         <field name="report_type">qweb-pdf</field>
@@ -9,4 +9,15 @@
         <field name="binding_model_id" ref="model_account_move"/>
         <field name="binding_type">report</field>
     </record>
+
+    <record id="hostel_room_report" model="ir.actions.report">
+        <field name="name">Room </field>
+        <field name="model">hostel.room</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hostel_management.room_report</field>
+        <field name="binding_model_id" ref="model_hostel_room"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
 </odoo>

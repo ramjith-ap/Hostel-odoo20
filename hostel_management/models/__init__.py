@@ -10,3 +10,4 @@ from . import cleaning_service
 from. import account_payment
 from . import res_config_settings
 from . import mail_activity
+from . import report_hostel_management_room_report

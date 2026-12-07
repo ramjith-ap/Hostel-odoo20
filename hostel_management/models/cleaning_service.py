@@ -30,6 +30,7 @@ class CleaningService(models.Model):
                                  help='Company ')
 
     def action_assign_cleaning_service(self):
+        #@todo activity creation completion
         """Function to assign cleaning service"""
         for record in self:
             record.room_id.sudo().activity_schedule(

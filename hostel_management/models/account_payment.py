@@ -11,4 +11,5 @@ class AccountPayment(models.Model):
         res=super().action_post()
         self.name=(self.env['ir.sequence']
                              .next_by_code('account_payment'))
+        print(self.name)
         return res

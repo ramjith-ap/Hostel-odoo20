@@ -25,7 +25,7 @@
             </t> Team
             </t>
         </field>
-        <field name="report_template_ids" eval="[(4, ref('hostel_management.action_reportt_demo_order'))]"/>
+        <field name="report_template_ids" eval="[(4, ref('hostel_management.report_order_invoice'))]"/>
         <field name="auto_delete" eval="True"/>
     </record>
     </data>
