@@ -4,7 +4,6 @@ class report_hostel_management_room_report(models.AbstractModel):
 
     @api.model
     def _get_report_values(self, docids, data=None):
-        print(data.get('report'))
         return {
             'report':data.get('report'),
             'doc_ids': docids,

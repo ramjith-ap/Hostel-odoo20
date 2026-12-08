@@ -33,7 +33,7 @@
                     </h1>
                     <group>
                         <group>
-                            <field name="name" readonly="True"/>
+                            <field name="name" />
                             <field name="email"/>
                             <field name="phone"/>
                             <field name="gender"/>

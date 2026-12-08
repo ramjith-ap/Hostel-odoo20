@@ -68,7 +68,8 @@ class HostelRoom(models.Model):
                                  compute='_compute_invoice_count',)
     daily_rent = fields.Integer(compute='_compute_daily_rent')
     pending_amount = fields.Integer(string='Pending Amount',
-                                    compute='_compute_pending_amount')
+                                    compute='_compute_pending_amount',
+                                    store="True")
     cleaning_ids = fields.One2many(comodel_name='cleaning.service',
                                    inverse_name='room_id')
     is_cleaning =fields.Boolean(string='Is Cleaning',default=False,

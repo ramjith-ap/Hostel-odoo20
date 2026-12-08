@@ -15,8 +15,8 @@
         <field name="arch" type="xml">
             <form>
                 <group>
-                    <field name="room_id"/>
-                    <field name="student_id"/>
+                    <field name="room_ids" widget="many2many_tags"/>
+                    <field name="student_ids" domain="[('room_id','in',room_ids)]" widget="many2many_tags"/>
                 </group>
                 <footer>
                     <button name="action_save" type="object" string="Save"/>
