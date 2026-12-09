@@ -9,6 +9,7 @@
     <menuitem id="hostel_configuration_menu" name="Configuration" parent="hostel_menu_root"/>
     <menuitem id="hostel_report_menu" name="Reports" parent="hostel_menu_root"/>
     <menuitem id="hostel_students_report_menu" name="Students Reports" parent="hostel_report_menu" action="hostel_report_wizard_action"/>
+    <menuitem id="hostel_students_xlsx_report_menu" name="Students Reports(excel)" parent="hostel_report_menu" action="hostel_report_xlsx_action"/>
     <menuitem id="hostel_settings_menu" name="Settings" parent="hostel_configuration_menu" action="hostel_settings_view_action"/>
     <menuitem id="hostel_facility_menu" name="Facilities" parent="hostel_configuration_menu" action="hostel_facility_view_action"/>
     <menuitem id="hostel_leave_request_menu" name="Leave Request" parent="hostel_configuration_menu" action="hostel_leave_request_view_action"/>

@@ -56,7 +56,8 @@ class HostelRoom(models.Model):
     currency_id = fields.Many2one('res.currency',
                                   string='Currency',
                                   related='company_id.currency_id',
-                                  help='Currency ')
+                                  help='Currency ',
+                                  store=True)
     students_count = fields.Integer(string='Number of Students',
                                     compute='_student_count',default=0)
     total_rent = fields.Integer(string='Total Rent',

@@ -7,3 +7,4 @@ hostel_allot_room,hostel_allot_room,allot.room,group_hostel_warden,crud,"[('comp
 hostel_cleaning_service_warden,hostel_cleaning_service_warden,cleaning.service,group_hostel_warden,crud,"[('company_id','in',company_ids)]"
 hostel_cleaning_service_staff,hostel_cleaning_service_staff,cleaning.service,group_hostel_staff,ru,"[('company_id','in',company_ids),'|',('user_id','=',user.id),('user_id','=',False)]"
 hostel_report,hostel_report,hostel.report,base.group_user,crud,
+hostel_report_xlsx,hostel_report_xlsx,hostel.report.xlsx,base.group_user,crud,

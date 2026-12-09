@@ -19,7 +19,7 @@
                     <field name="student_ids" domain="[('room_id','in',room_ids)]" widget="many2many_tags"/>
                 </group>
                 <footer>
-                    <button name="action_save" type="object" string="Save"/>
+                    <button name="action_save" type="object" string="Print"/>
                     <button string="Cancel" special="cancel"/>
                 </footer>
             </form>

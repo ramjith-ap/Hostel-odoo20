@@ -29,9 +29,13 @@
         'views/res_config_settings_views.xml',
         'wizard/allot_room_wizard_views.xml',
         'wizard/hostel_report_wizard_views.xml',
+        'wizard/xlsx_report_wizard_views.xml',
         'views/hostel_menu.xml',],
     'demo': [
         'demo/demo_facilities.xml',
-    ]
+    ],
+    'assets':{
+        'web.assets_backend':
+                    ['static/src/js/action_manager.js']}
 
 }

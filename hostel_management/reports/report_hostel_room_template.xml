@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="room_report">
+        <t t-set="doc" t-value="doc" />
         <t t-call="web.html_container">
-
             <t t-call="web.external_layout">
                 <div class="page">
                     <div class="oe_structure">
-                        <h2 class="text-centre">Students Report</h2>
+                        <h2 class="text-center">Students Report</h2>
                         <div class="row mt-3 mb-3">
-                            <div class="col-6">
+                            <div class="col-8">
                                 <strong>Student: </strong>
                                 <span t-out="data['students']"/>
                             </div>
-                            <div class="col-6">
+                            <div class="col-8">
                                 <strong>Room: </strong>
                                 <span t-out=" data['rooms']"/>
                             </div>
@@ -22,7 +22,7 @@
                                 <tr>
                                     <th>SL.No.</th>
                                     <th>Name</th>
-                                    <th class="text-end">Pending Amount</th>
+                                    <th>Pending Amount</th>
                                     <th>Room</th>
                                     <th>Invoice Status</th>
                                 </tr>
@@ -32,7 +32,7 @@
                                     <tr>
                                         <td><span t-out="line_index +1"/></td>
                                         <td><span t-out="line['name']"/></td>
-                                        <td class="text-end"><span t-out="line['pending_amount']"/></td>
+                                        <td><span t-out="line['pending_amount']" t-options="{'widget': 'monetary', 'display_currency':currency}"/></td>
                                         <td><span t-out="line['room']"/></td>
                                         <td><span t-out="line['invoice_status']"/></td>
                                     </tr>

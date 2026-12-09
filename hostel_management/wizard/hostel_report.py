@@ -1,15 +1,27 @@
-
-from odoo import api, fields, models
+# -*- coding: utf-8 -*-
+"""module hostel report transient model"""
+from odoo import fields, models
 class HostelReport(models.TransientModel):
+    """class to manage wizard model for report"""
     _name = 'hostel.report'
 
     room_ids = fields.Many2many(comodel_name='hostel.room',string='Room')
-    student_ids = fields.Many2many(comodel_name='hostel.students',string='Student')
-
+    student_ids = fields.Many2many(comodel_name='hostel.students',
+                                   string='Student')
+    company_id = fields.Many2one('res.company',
+                                 string='Company',
+                                 default=lambda self: self.env.company,
+                                 help='Company ')
+    currency_id = fields.Many2one('res.currency',
+                                  string='Currency',
+                                  related='company_id.currency_id',
+                                  help='Currency ',
+                                  store=True)
 
     def action_save(self):
+        """method  to run query and send to return results"""
         query = """select p.name AS name,
-                          r.pending_amount AS pending_amount,
+                          coalesce(r.pending_amount,0) AS pending_amount,
                           r.number AS room,
                           s.invoice_status AS invoice_status
                   from hostel_students s
@@ -29,6 +41,8 @@ class HostelReport(models.TransientModel):
         students=','.join(self.student_ids.mapped('name'))
         rooms=','.join(self.room_ids.mapped('number'))
         data = {'students':students or 'All',
-                'rooms':rooms ,
-                'report': report }
-        return self.env.ref('hostel_management.hostel_room_report').report_action(None,data=data)
+                'rooms':rooms or 'All',
+                'report': report,
+                'currency':self.currency_id.id}
+        return (self.env.ref('hostel_management.hostel_room_report').
+                report_action(None,data=data))

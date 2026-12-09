@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--Form View For Wizard-->
+    <record id="hostel_report_xlsx_view_form" model="ir.ui.view">
+        <field name="name">hostel.report.xlsx.view.form</field>
+        <field name="model">hostel.report.xlsx</field>
+        <field name="arch" type="xml">
+            <form string="Report">
+                <group>
+                    <group>
+                        <field name="room_id"/>
+                        <field name="students_id"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print_xlsx" string="Print"
+                            type="object" class="btn-primary"/>
+                    <button string="CANCEL" class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!-- Action -->
+    <record id="hostel_report_xlsx_action"
+            model="ir.actions.act_window">
+        <field name="name">xlsx Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hostel.report.xlsx</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="hostel_report_xlsx_view_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>
