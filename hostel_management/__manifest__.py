@@ -36,6 +36,6 @@
     ],
     'assets':{
         'web.assets_backend':
-                    ['static/src/js/action_manager.js']}
+                    ['hostel_management/static/src/js/action_manager.js']}
 
 }

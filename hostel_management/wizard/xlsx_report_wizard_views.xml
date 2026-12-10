@@ -8,8 +8,8 @@
             <form string="Report">
                 <group>
                     <group>
-                        <field name="room_id"/>
-                        <field name="students_id"/>
+                        <field name="room_ids" widget="many2many_tags"/>
+                        <field name="student_ids" widget="many2many_tags"/>
                     </group>
                 </group>
                 <footer>

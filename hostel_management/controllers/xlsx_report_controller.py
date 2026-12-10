@@ -1,4 +1,3 @@
-import io
 import json
 from odoo import http
 from odoo.http.stream import content_disposition
