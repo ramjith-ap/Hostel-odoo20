@@ -4,6 +4,8 @@ from odoo.http.stream import content_disposition
 from odoo.http.dispatcher import serialize_exception
 from odoo.http import request
 from odoo.tools import html_escape
+from odoo.tools.safe_eval import datetime
+
 
 class XLSXReportController(http.Controller):
     """Xlsx Report controller"""
@@ -20,7 +22,7 @@ class XLSXReportController(http.Controller):
                     None,
                     headers=[
                         ('Content-Type', 'application/vnd.ms-excel'),
-                        ('Content-Disposition', content_disposition(report_name + '.xlsx'))
+                        ('Content-Disposition', content_disposition(report_name + ' '+str(datetime.date.today())+'.xlsx'))
                     ]
                 )
                 report_obj.get_xlsx_report(options, response)

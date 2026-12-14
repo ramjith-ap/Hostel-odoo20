@@ -19,7 +19,8 @@
                     <field name="student_ids" domain="[('room_id','in',room_ids)]" widget="many2many_tags"/>
                 </group>
                 <footer>
-                    <button name="action_save" type="object" string="Print"/>
+                    <button name="action_print_pdf" type="object" string="Print Pdf Report" class="btn-primary"/>
+                    <button name="action_print_xlsx" type="object" string="Print Xlsx Report" class="btn-primary"/>
                     <button string="Cancel" special="cancel"/>
                 </footer>
             </form>
