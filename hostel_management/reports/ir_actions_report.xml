@@ -10,12 +10,12 @@
         <field name="binding_type">report</field>
     </record>
 
-    <record id="hostel_room_report" model="ir.actions.report">
+    <record id="hostel_report_action" model="ir.actions.report">
         <field name="name">Hostel Report</field>
         <field name="model">hostel.report</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">hostel_management.room_report</field>
-        <field name="print_report_name">hh</field>
+        <field name="report_name">hostel_management.hostel_report_temp</field>
+        <field name="print_report_name">'Hostel report -%s' % time.strftime('%d-%m-%Y') </field>
         <field name="binding_model_id" ref="model_hostel_room"/>
         <field name="binding_type">report</field>
     </record>

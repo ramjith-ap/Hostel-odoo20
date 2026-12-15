@@ -27,37 +27,10 @@ class HostelReport(models.TransientModel):
                                   store=True)
 
     def action_print_pdf(self):
-        """method  to run query and send to return results"""
-        query = """select p.name AS name,
-                          coalesce(r.pending_amount,0) AS pending_amount,
-                          r.number AS room,
-                          s.invoice_status AS invoice_status
-                  from hostel_students s
-                  join res_partner p ON p.id = s.partner_id
-                  left join hostel_room r ON r.id = s.room_id
-                  where 1=1
-               """
-        params=[]
-        if self.room_ids:
-            query +=" AND s.room_id = ANY (%s)"
-            params.append(self.room_ids.ids)
-        if self.student_ids:
-            query +=" AND s.id = ANY (%s)"
-            params.append(self.student_ids.ids)
-        self.env.cr.execute(query,params)
-        report = self.env.cr.dictfetchall()
-        students=','.join(self.student_ids.mapped('name'))
-        rooms=','.join(self.room_ids.mapped('number'))
-        data = {'students':students or 'All',
-                'rooms':rooms or 'All',
-                'report': report,
-                'currency':self.currency_id.id}
-        return (self.env.ref('hostel_management.hostel_room_report').
-                report_action(None,data=data,))
+        """method  to execute report action"""
+        return (self.env.ref('hostel_management.hostel_report_action').
+                report_action(None))
 
-    def _get_report_name(self):
-        self.ensure_one()
-        return "hostel"
 
     def action_print_xlsx(self):
         query = """select p.name AS name,

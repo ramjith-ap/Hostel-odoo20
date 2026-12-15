@@ -15,7 +15,7 @@
         'data/product_product_data.xml',
         'data/ir_actions_server_data.xml',
         'data/mail_activity_type_data.xml',
-        'reports/report_hostel_room_template.xml',
+        'reports/report_hostel_management_template.xml',
         'reports/ir_actions_report.xml',
         'data/mail_template.xml',
         'data/ir_cron_data.xml',
