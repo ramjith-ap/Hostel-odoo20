@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- student Create Form Template -->
+        <template id="student_form_template" name="Student Form">
+            <t t-call="website.layout">
+                <section class="d-flex align-items-center justify-content-center vh-100" style="background-color: #f8f9fa;">
+                    <div class="card shadow-lg rounded-4" style="width: 400px;">
+                        <div class="card-body p-5">
+                            <h3 class="text-center mb-4">Create Student</h3>
+                            <form action="/website/student/create" method="post">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Name</label>
+                                    <input type="text" name="name" class="form-control rounded-2"/>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Email</label>
+                                    <input type="email" name="email" class="form-control rounded-2"/>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Phone</label>
+                                    <input type="text" name="phone" class="form-control rounded-2"/>
+                                </div>
+                                <label class="form-label fw-semibold">Room</label>
+                                <select name="room" class="form-control s_website_form_input" required="true">
+                                    <option value="">Select Room</option>
+                                    <t t-foreach="rooms" t-as="room">
+                                        <option t-att-value="room.id">
+                                            <t t-out="room.number"/>
+                                        </option>
+                                    </t>
+
+                                </select>
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-block rounded-3 py-2">
+                                        Submit
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </t>
+        </template>
+        <!-- Success Page -->
+        <template id="student_success_template" name="Student Created">
+            <t t-call="website.layout">
+                <section class="d-flex align-items-center justify-content-center vh-100" style="background-color: #f8f9fa;">
+                    <div class="text-center">
+                        <h3 class="text-success mb-3">Student Created Successfully!</h3>
+                        <a href="/website/student/form" class="btn btn-primary rounded-3">Add Another student</a>
+                    </div>
+                </section>
+            </t>
+        </template>
+<!--         Website Menu Record-->
+        <record id="menu_student_form" model="website.menu">
+            <field name="name">Create student</field>
+            <field name="url">/website/student/form</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">90</field>
+        </record>
+    </data>
+</odoo>
+
+
+
+

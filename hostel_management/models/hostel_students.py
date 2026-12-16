@@ -152,7 +152,7 @@ class HostelStudents(models.Model):
                                 'start_time': fields.Date.today(),
                             })
                         else:
-                            print('no cleaning req')
+                            pass
                     else:
                         self.env['cleaning.service'].create({
                             'room_id': record.room_id.id,

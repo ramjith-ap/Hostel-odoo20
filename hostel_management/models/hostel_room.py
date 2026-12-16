@@ -59,7 +59,8 @@ class HostelRoom(models.Model):
                                   help='Currency ',
                                   store=True)
     students_count = fields.Integer(string='Number of Students',
-                                    compute='_student_count',default=0)
+                                    compute='_student_count',default=0,
+                                    store=True)
     total_rent = fields.Integer(string='Total Rent',
                                  compute='_compute_total_rent',
                                  inverse='_inverse_total_rent',)
