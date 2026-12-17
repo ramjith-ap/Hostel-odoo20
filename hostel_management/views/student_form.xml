@@ -5,37 +5,44 @@
         <template id="student_form_template" name="Student Form">
             <t t-call="website.layout">
                 <section class="d-flex align-items-center justify-content-center vh-100" style="background-color: #f8f9fa;">
-                    <div class="card shadow-lg rounded-4" style="width: 400px;">
+                    <div class="student-container" style="width: 400px;">
                         <div class="card-body p-5">
                             <h3 class="text-center mb-4">Create Student</h3>
-                            <form action="/website/student/create" method="post">
+                            <form>
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold">Name</label>
-                                    <input type="text" name="name" class="form-control rounded-2"/>
+                                    <input type="text" name="name" class="form-control rounded-2" required="true" id="name_data"/>
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold">Email</label>
-                                    <input type="email" name="email" class="form-control rounded-2"/>
+                                    <input type="email" name="email" class="form-control rounded-2" id="email_data"/>
                                 </div>
                                 <div class="mb-4">
                                     <label class="form-label fw-semibold">Phone</label>
-                                    <input type="text" name="phone" class="form-control rounded-2"/>
+                                    <input type="text" name="phone" class="form-control rounded-2" id="phone_data"/>
                                 </div>
                                 <label class="form-label fw-semibold">Room</label>
-                                <select name="room" class="form-control s_website_form_input" required="true">
+                                <select name="room" class="form-control s_website_form_input" required="true" id="room_id">
                                     <option value="">Select Room</option>
                                     <t t-foreach="rooms" t-as="room">
                                         <option t-att-value="room.id">
                                             <t t-out="room.number"/>
                                         </option>
                                     </t>
-
                                 </select>
+                                <div class="room-dependent" id="room-facilities" hidden="true">
+                                    <label class="form-label fw-semibold">Facilities</label>
+                                    <input type="text" name="facilities" class="form-control rounded-2" id="facility_in"/>
+                                    <label class="form-label fw-semibold">Total Rent</label>
+                                    <input type="text" name="total_rent" class="form-control rounded-2" id="room_total_rent"/>
+                                </div>
                                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <div t-if="error" class="alert alert-danger" role="alert">
+                                    <t t-out="error"/>
+                                </div>
                                 <div class="d-grid">
-                                    <button type="submit" class="btn btn-primary btn-block rounded-3 py-2">
-                                        Submit
-                                    </button>
+                                    <input type="button" class="btn btn-primary btn-block rounded-3 py-2" id="input_btn"
+                                       value="Create Student"/>
                                 </div>
                             </form>
                         </div>

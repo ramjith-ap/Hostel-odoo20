@@ -63,7 +63,8 @@ class HostelRoom(models.Model):
                                     store=True)
     total_rent = fields.Integer(string='Total Rent',
                                  compute='_compute_total_rent',
-                                 inverse='_inverse_total_rent',)
+                                 inverse='_inverse_total_rent',
+                                store=True)
     invoice_ids=fields.One2many('account.move',
                                 inverse_name='room_id')
     invoice_count=fields.Integer(string='Invoice Count',
