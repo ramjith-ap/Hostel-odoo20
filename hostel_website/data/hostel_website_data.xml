@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- student Create Form Template -->
+        <template id="student_form_template" name="Student Form">
+            <t t-call="website.layout">
+                    <div class="o_we_shape o_html_builder_Connections_14 o_shape_show_mobile"
+                         style="background-image: url('/html_editor/shape/html_builder/Connections/14.svg?c5=o-color-1');"/>
+                    <div class="container" id="student_container">
+                        <div class="row">
+                            <div class="col-12 col-lg-6 order-lg-0"
+                                 style="order: 1;">
+                                <h1 class="h2-fs">Create Student</h1>
+                                <p class="lead">Create new student and assign a
+                                    room
+                                </p>
+                                <section class="student_create_form" >
+                                    <div class="container">
+                                        <form action="/website/student/create"
+                                              method="post">
+                                            <div class="s_website_form_rows row s_col_no_bgcolor">
+                                                <div class="mb-3">
+                                                    <label class="form-label fw-semibold">
+                                                        Name
+                                                    </label>
+                                                    <input type="text"
+                                                           name="name"
+                                                           class="form-control rounded-2"
+                                                           required="true"
+                                                           id="name_data"
+                                                    t-att-value="name or ''"/>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label fw-semibold">
+                                                        Email
+                                                    </label>
+                                                    <input type="email"
+                                                           name="email"
+                                                           class="form-control rounded-2"
+                                                           id="email_data"
+                                                    t-att-value="email or ''"/>
+                                                </div>
+                                                <div class="mb-4">
+                                                    <label class="form-label fw-semibold">
+                                                        Phone
+                                                    </label>
+                                                    <input type="text"
+                                                           name="phone"
+                                                           class="form-control rounded-2"
+                                                           id="phone_data"
+                                                    t-att-value="phone or ''"/>
+                                                </div>
+                                                <label class="form-label fw-semibold">
+                                                    Room
+                                                </label>
+                                                <select name="room"
+                                                        class="form-control s_website_form_input"
+                                                        required="true"
+                                                        id="room_id"
+                                                >
+                                                    <option value="">Select
+                                                        Room
+                                                    </option>
+                                                    <t t-foreach="rooms"
+                                                       t-as="room">
+                                                        <option t-att-value="room.id"
+                                                             t-att-selected="room.id==selected_room">
+                                                            <t t-out="room.number"
+                                                            />
+                                                        </option>
+
+                                                    </t>
+                                                </select>
+                                                <div class="room-dependent"
+                                                     id="room-facilities"
+                                                     hidden="true">
+                                                    <label class="form-label fw-semibold">
+                                                        Facilities
+                                                    </label>
+                                                    <input type="text"
+                                                           name="facilities"
+                                                           class="form-control rounded-2"
+                                                           id="facility_in"
+                                                           readonly="true"/>
+                                                    <label class="form-label fw-semibold">
+                                                        Total Rent
+                                                    </label>
+                                                    <input type="text"
+                                                           name="total_rent"
+                                                           class="form-control rounded-2"
+                                                           id="room_total_rent"
+                                                           readonly="true"/>
+                                                </div>
+                                                <input type="hidden"
+                                                       name="csrf_token"
+                                                       t-att-value="request.csrf_token()"/>
+                                                <div t-if="error"
+                                                     class="alert alert-danger"
+                                                     role="alert">
+                                                    <t t-out="error"/>
+                                                </div>
+                                                <div class="d-grid">
+                                                    <button type="submit"
+                                                            class="btn btn-primary btn-block rounded-3 py-2">
+                                                        Submit
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </section>
+                            </div>
+                            <div class="col-12 col-lg-5 offset-lg-1 pt0 pb32 order-lg-0"
+                                 style="order: 0;">
+                                <img src="/web/image/website.s_form_aside_default_image"
+                                     class="img img-fluid rounded" alt=""/>
+                            </div>
+                        </div>
+                    </div>
+            </t>
+        </template>
+        <!-- Success Page -->
+        <template id="student_success_template" name="Student Created">
+            <t t-call="website.layout">
+                <section
+                        class="d-flex align-items-center justify-content-center vh-100"
+                        style="background-color: #f8f9fa;">
+                    <div class="text-center" id="success_page_div">
+                        <h3 class="text-success mb-3">Student successfully created with student code: <t t-out="student_code">s</t> and allotted <t t-out="room_number">r</t> Room </h3>
+                        <a href="/website/student/form"
+                           class="btn btn-primary rounded-3">Add Another student
+                        </a>
+                    </div>
+                </section>
+            </t>
+        </template>
+        <!--         Website Menu Record-->
+        <record id="menu_student_form" model="website.menu">
+            <field name="name">Create student</field>
+            <field name="url">/website/student/form</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">90</field>
+        </record>
+    </data>
+</odoo>
