@@ -24,8 +24,7 @@ export class RoomDetails extends Interaction {
         div.hidden = true;
     }
     }
-
-
     }
+
 
 registry.category("public.interactions").add("hostel_website.room_details", RoomDetails);

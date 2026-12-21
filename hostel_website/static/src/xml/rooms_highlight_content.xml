@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--Hostel Room tab content template-->
+<templates xml:space="preserve">
+   <div t-name="hostel_website.rooms_data">
+       <section class="room_section">
+               <div id="carouselExampleFade" class="carousel slide carousel-fade">
+                  <div class="carousel-inner">
+                 <t t-foreach="result.rooms" t-as="room" t-key="room.id">
+                      <t t-if="room.image">
+                        <div class="carousel-item active">
+                          <img t-att-src="'data:image/jpeg;base64,' + room['image']['content']" class="d-block w-100" alt="..."/>
+                        </div>
+                      </t>
+                 </t>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                  </button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                  </button>
+            </div>
+       </section>
+   </div>
+</templates>

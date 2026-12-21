@@ -60,6 +60,18 @@ class WebsiteStudentForm(http.Controller):
             "total_rent":total_rent,
             "message": f"Hello {room}, RPC is working in Odoo 19 "
         }
-
+# snippett
+    class WebsiteRoom(http.Controller):
+        @http.route('/get_hostel_rooms', auth="public", type='jsonrpc',
+                    website=True)
+        def get_hostel_room(self):
+            """Get the website categories for the snippet."""
+            rooms = request.env[
+                'hostel.room'].sudo().search_read(fields=['number', 'id','image']
+            )
+            values = {
+                'rooms': rooms,
+            }
+            return values
 
 
