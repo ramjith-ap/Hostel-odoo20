@@ -60,18 +60,25 @@ class WebsiteStudentForm(http.Controller):
             "total_rent":total_rent,
             "message": f"Hello {room}, RPC is working in Odoo 19 "
         }
-# snippett
-    class WebsiteRoom(http.Controller):
-        @http.route('/get_hostel_rooms', auth="public", type='jsonrpc',
-                    website=True)
-        def get_hostel_room(self):
-            """Get the website categories for the snippet."""
-            rooms = request.env[
-                'hostel.room'].sudo().search_read(fields=['number', 'id','image']
-            )
-            values = {
-                'rooms': rooms,
-            }
-            return values
+#
+class WebsiteRoom(http.Controller):
+    @http.route('/get_hostel_rooms', auth="public", type='jsonrpc',
+                website=True)
+    def get_hostel_room(self):
+        """Get the website categories for the snippet."""
+        rooms = request.env[
+            'hostel.room'].sudo().search_read(fields=['number', 'id','image']
+        )
+        values = {
+            'rooms': rooms,
+        }
+        return values
+
+    @http.route('/website/room/<int:room_id>', type='http', auth='public',
+                website=True)
+    def hostel_room_details(self, room_id):
+        room=request.env['hostel.room'].sudo().browse(room_id)
+        attachments=request.env['ir.attachment'].sudo().search([('res_model','=','hostel.room'),('res_id','=',room_id)])
+        return request.render('hostel_website.room_details_template', {'room': room,'attachments':attachments})
 
 

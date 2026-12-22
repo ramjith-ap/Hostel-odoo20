@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="room_details_template" name="Student Form">
+        <t t-call="website.layout">
+            <div class="row">
+            <div class="col-12 col-lg-6 order-lg-0" style="order: 1;">
+                <br/>
+            <h1><t t-out="room.number"></t> </h1>
+                <div t-if="room.room_facilities_ids">
+                    <p>Facilities:
+                        <t t-foreach="room.room_facilities_ids" t-as="facility">
+                        <span class="badge"><t t-out="facility.name"/></span>
+                        </t>
+                    </p>
+                </div>
+                <div>
+                    <p> Rent :
+                        <span><t t-out="room.total_rent"/> </span>
+                    </p>
+                </div>
+                <div>
+                    <p> Availability :
+                        <span><t t-out="room.status"/></span>
+                    </p>
+                </div>
+                <br/>
+                <div>
+                <div class="container text-center">
+                    <div class="row row-cols-3" t-if="attachments" style="margin-bottom: 10px;">
+                        <t t-foreach="attachments" t-as="attachment">
+                    <img  t-att-src="'/web/image/%s' % attachment.id" class="col" alt="Room"/>
+                            <br/>
+                        </t>
+                    </div>
+                    <br/>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-5 offset-lg-1 pt0 pb32 order-lg-0"
+                                 style="order: 0;">
+                <br/>
+                    <t>
+                        <span t-field="room.image" t-options="{'widget': 'image'}" role="img"/>
+                    </t>
+            </div>
+            </div>
+        </t>
+    </template>
+</odoo>

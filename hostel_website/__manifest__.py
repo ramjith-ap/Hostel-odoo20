@@ -8,6 +8,7 @@
     'installable': True,
     'data': ['data/hostel_website_data.xml',
              'views/snippet/rooms_template.xml',
+             'views/snippet/room_details_template.xml',
              ],
 'assets':{
         'web.assets_frontend':

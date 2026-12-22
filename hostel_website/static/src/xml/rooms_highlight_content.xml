@@ -3,25 +3,50 @@
 <templates xml:space="preserve">
    <div t-name="hostel_website.rooms_data">
        <section class="room_section">
-               <div id="carouselExampleFade" class="carousel slide carousel-fade">
-                  <div class="carousel-inner">
-                 <t t-foreach="result.rooms" t-as="room" t-key="room.id">
-                      <t t-if="room.image">
-                        <div class="carousel-item active">
-                          <img t-att-src="'data:image/jpeg;base64,' + room['image']['content']" class="d-block w-100" alt="..."/>
-                        </div>
-                      </t>
-                 </t>
+           <t t-set="uniq" t-value="datetime"/>
+           <br/>
+           <center>
+           <h1 class="text-primary">Explore Our Rooms</h1>
+           </center>
+           <br/>
+       <div t-attf-id="myCarouselCards{{uniq}}"
+            class="carousel slide carousel-fade">
+          <div class="carousel-inner">
+                <t t-foreach="[0, 4]" t-as="start" t-key="start">
+            <div t-if="result.rooms.length > start"
+                 t-att-class="start == 0 and 'carousel-item active' or 'carousel-item'">
+              <div class="row">
+                <t t-foreach="result.rooms.slice(start, start + 4)" t-as="room"
+                   t-key="room.id">
+                  <div class="col-3 text-center">
+                    <a t-att-href="'/website/room/' + room.id">
+                      <img t-if="room.image"
+                           t-att-src="'data:image/jpeg;base64,' + room['image']['content']"
+                           class="d-block w-100" alt="Room"/>
+                        <img t-else="" src="/web/static/img/placeholder.png"
+                             class="d-block w-100" alt="Room"/>
+                        <div class="fw-bold mt-2"><t t-out="room.number"/></div>
+                    </a>
                   </div>
-                  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                  </button>
-                  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                  </button>
+                </t>
+              </div>
             </div>
+            </t>
+            </div>
+               <button class="carousel-control-prev" type="button"
+                       t-attf-data-bs-target="#myCarouselCards{{uniq}}"
+                       data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"
+                          aria-hidden="true"></span>
+                   <span class="visually-hidden">Previous</span>
+              </button>
+           <button class="carousel-control-next" type="button"
+                   t-attf-data-bs-target="#myCarouselCards{{uniq}}"
+                   data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+               <span class="visually-hidden">Next</span>
+          </button>
+        </div>
        </section>
    </div>
 </templates>
