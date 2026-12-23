@@ -1,6 +1,6 @@
 {
     'name': 'Hostel Management',
-    'depends': ['base', 'mail','sale','account','base_automation',],
+    'depends': ['base', 'mail','sale','account','base_automation','web'],
     'description': "New module for managing hostels",
     'version': '20.0.1.0.0',
     'license': 'LGPL-3',
@@ -29,7 +29,6 @@
         'views/res_config_settings_views.xml',
         'wizard/allot_room_wizard_views.xml',
         'wizard/hostel_report_wizard_views.xml',
-        'views/student_form.xml',
         'views/hostel_menu.xml',],
     'demo': [
         'demo/demo_facilities.xml',
@@ -37,8 +36,6 @@
     'assets':{
         'web.assets_backend':
                     ['hostel_management/static/src/js/action_manager.js'],
-        'web.assets_frontend':
-                    ['hostel_management/static/src/js/room_details.js']
             }
 
 }

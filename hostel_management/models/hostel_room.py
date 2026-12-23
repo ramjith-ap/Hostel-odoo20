@@ -20,6 +20,7 @@ class HostelRoom(models.Model):
                               tracking=True,
                               default=lambda self: ('New'),
                               help='Room Number')
+    image = fields.Binary(string='Image', help='Room Image')
     type = fields.Selection([('single','Single'),('double','Double')],
                             string='Type', tracking=True,required=True,
                             help='Room Type')

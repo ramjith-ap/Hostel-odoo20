@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="portal_my_leaves" name="My leave_requests and Payments">
+      <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
+        <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True" title.translate="leave_requests"/>
+        <t t-if="not leave_requests">
+            <p class="alert alert-warning">There are currently no leave_requests .</p>
+        </t>
+        <t t-if="leave_requests" t-call="portal.portal_table">
+            <thead>
+                <tr class="active o_not_editable">
+                    <th name="leave_request_number">Type</th>
+                    <th name="leave_request_date">From Date</th>
+                    <th name="due_date" class='d-none d-md-table-cell'>To Date</th>
+                    <th name="amount_due" class="text-end pe-3">Duration</th>
+                    <th name="status">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="leave_requests" t-as="leave_request">
+                    <tr>
+                        <td>
+                                <t t-out="leave_request.leave_type.upper()" t-if="leave_request.leave_type.upper() != '/'"/>
+                                <em t-else="">Draft leave_request</em>
+                        </td>
+                        <td class="o_not_editable"><span t-field="leave_request.from_date"/></td>
+                        <td t-attf-class="o_not_editable d-none d-md-table-cell">
+                            <span t-field="leave_request.to_date"/>
+                        </td>
+                        <td name="leave_request_amount" class="text-end pe-3"><span t-out="leave_request.duration"/></td>
+                        <td name="leave_request_status" class="o_not_editable">
+                                <span t-if="leave_request.status == 'approved'"
+                                      class="badge rounded-pill text-bg-success">
+                                    <i class="oi oi-fw" data-icon="check" aria-label="Approved" title="Approved" role="img"/>
+                                    <span class="d-none d-md-inline"> Approved</span>
+                                </span>
+                                <span t-elif="leave_request.status == 'new'"
+                                      class="badge rounded-pill text-bg-info">
+                                    <i class="oi oi-fw" data-icon="check" aria-label="New" title="New" role="img"/>
+                                    <span class="d-none d-md-inline"> New</span>
+                                </span>
+
+                            <t t-if="leave_request.status == 'rejected'">
+                                <span class="badge rounded-pill text-bg-warning">
+                                    <i class="oi oi-fw" data-icon="close" aria-label="Cancelled" title="Cancelled" role="img"/>
+                                    <span class="d-none d-md-inline"> Rejected</span>
+                                </span>
+                            </t>
+                        </td>
+                    </tr>
+                </t>
+            </tbody>
+        </t>
+      </t>
+    </template>
+
+    <template id="portal_breadcrumbs_leave" name="Portal layout : Hostel leave menu entries" inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'Leave Requests'"
+                class="breadcrumb-item active">
+                <span>Leave Requests</span>
+            </li>
+        </xpath>
+    </template>
+
+</odoo>

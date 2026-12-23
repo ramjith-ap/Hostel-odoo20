@@ -27,6 +27,7 @@
                         <field name="invoice_count" widget="statinfo" string="Invoices"/>
                     </button>
                 </div>
+                    <field name="image" widget="contact_image" class="oe_avatar"/>
                     <h1>
                         <field name="number"/>
                     </h1>

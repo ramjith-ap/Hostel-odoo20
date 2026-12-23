@@ -49,6 +49,7 @@ class WebsiteStudentForm(http.Controller):
     @http.route('/rpc/test/jsonrpc', type='jsonrpc', auth='user',
                 methods=['POST'])
     def test_jsonrpc(self, room):
+        """json rpc call to fetch and return rooms """
         room_id=self.env['hostel.room'].sudo().browse(int(room))
         total_rent=room_id.total_rent
         facility_list=[]
@@ -65,10 +66,10 @@ class WebsiteRoom(http.Controller):
     @http.route('/get_hostel_rooms', auth="public", type='jsonrpc',
                 website=True)
     def get_hostel_room(self):
-        """Get the website categories for the snippet."""
+        """Get the rooms for the snippet."""
         rooms = request.env[
-            'hostel.room'].sudo().search_read(fields=['number', 'id','image']
-        )
+            'hostel.room'].sudo().search_read([('status', '!=', 'full')],fields=['number', 'id','image'],
+        limit=8)
         values = {
             'rooms': rooms,
         }
@@ -77,8 +78,16 @@ class WebsiteRoom(http.Controller):
     @http.route('/website/room/<int:room_id>', type='http', auth='public',
                 website=True)
     def hostel_room_details(self, room_id):
+        """method to fetch and send specific room details"""
         room=request.env['hostel.room'].sudo().browse(room_id)
         attachments=request.env['ir.attachment'].sudo().search([('res_model','=','hostel.room'),('res_id','=',room_id)])
         return request.render('hostel_website.room_details_template', {'room': room,'attachments':attachments})
 
-
+    @http.route('/website/student/form/from_details/<int:room_id>', auth="public", type='http',
+                website=True)
+    def get_room_default(self,room_id):
+        """Get the rooms for the snippet."""
+        all_rooms = request.env['hostel.room'].sudo().search(
+            [('status', '!=', 'full')])
+        print(room_id)
+        return request.render('hostel_website.student_form_template',{'rooms':all_rooms,'selected_room':int(room_id)})

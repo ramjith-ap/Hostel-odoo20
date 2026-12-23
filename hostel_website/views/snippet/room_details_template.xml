@@ -2,6 +2,7 @@
 <odoo>
     <template id="room_details_template" name="Student Form">
         <t t-call="website.layout">
+            <div id="room_detail_div">
             <div class="row">
             <div class="col-12 col-lg-6 order-lg-0" style="order: 1;">
                 <br/>
@@ -16,20 +17,20 @@
                 <div>
                     <p> Rent :
                         <span><t t-out="room.total_rent"/> </span>
+                        <span id="id_span" hidden="true"><t t-out="room.id" /> </span>
                     </p>
                 </div>
                 <div>
                     <p> Availability :
-                        <span><t t-out="room.status"/></span>
+                        <span><t t-out="room.status.upper()"/></span>
                     </p>
                 </div>
                 <br/>
                 <div>
                 <div class="container text-center">
-                    <div class="row row-cols-3" t-if="attachments" style="margin-bottom: 10px;">
+                    <div class="row row-cols-3 g-3" t-if="attachments" style="margin-bottom: 10px;">
                         <t t-foreach="attachments" t-as="attachment">
-                    <img  t-att-src="'/web/image/%s' % attachment.id" class="col" alt="Room"/>
-                            <br/>
+                    <img  t-att-src="'/web/image/%s' % attachment.id" class="col img-fluid rounded" alt="Room"/>
                         </t>
                     </div>
                     <br/>
@@ -40,8 +41,14 @@
                                  style="order: 0;">
                 <br/>
                     <t>
-                        <span t-field="room.image" t-options="{'widget': 'image'}" role="img"/>
+                        <span t-field="room.image" t-options="{'widget': 'image','class': 'img img-fluid rounded'}" role="img"/>
                     </t>
+            </div>
+            </div>
+            <div>
+                <center>
+                <input type="button" class="btn btn-primary btn-block rounded-3 py-2" id="register_btn" value="Register" name="register_btn"/>
+                </center>
             </div>
             </div>
         </t>

@@ -6,9 +6,12 @@
     'license': 'LGPL-3',
     'author': 'RMJ',
     'installable': True,
-    'data': ['data/hostel_website_data.xml',
+    'data': [
+             'data/hostel_website_data.xml',
+             'data/website_portal_templates.xml',
              'views/snippet/rooms_template.xml',
              'views/snippet/room_details_template.xml',
+             'views/portal_leave_template.xml',
              ],
 'assets':{
         'web.assets_frontend':

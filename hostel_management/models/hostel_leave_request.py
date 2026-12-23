@@ -24,7 +24,7 @@ class HostelLeaveRequest(models.Model):
                           default=fields.Date.today())
     status = fields.Selection([('new','New'),('approved','Approved'),
                                ('rejected','Rejected'),('cancelled','Cancelled')
-                               ],string='Status',tracking=True,default='new')
+                               ],string='Status',tracking=True,default='new',store=True)
     leave_type = fields.Selection([('home visit','Home Visit'),
                                    ('medical','Medical'),('personal','Personal')
                                       ,('other','Other')],string='Type',

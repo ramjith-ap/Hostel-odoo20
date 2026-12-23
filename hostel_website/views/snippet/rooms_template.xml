@@ -12,6 +12,7 @@
            </div>
        </section>
    </template>
+
    <template id="room_highlight_snippet" inherit_id="website.snippets"
              name="Room Highlight Snippet">
        <xpath expr="//snippets[@id='snippet_groups']" position="inside">
