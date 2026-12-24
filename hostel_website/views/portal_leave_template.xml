@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-<template id="portal_my_leaves" name="My leave_requests and Payments">
+<template id="portal_my_leaves" name="My leave_requests ">
       <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
         <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True" title.translate="leave_requests"/>
         <t t-if="not leave_requests">
             <p class="alert alert-warning">There are currently no leave_requests .</p>
         </t>
+
         <t t-if="leave_requests" t-call="portal.portal_table">
             <thead>
                 <tr class="active o_not_editable">
@@ -21,7 +22,7 @@
                     <tr>
                         <td>
                                 <t t-out="leave_request.leave_type.upper()" t-if="leave_request.leave_type.upper() != '/'"/>
-                                <em t-else="">Draft leave_request</em>
+                                <em t-else=""> </em>
                         </td>
                         <td class="o_not_editable"><span t-field="leave_request.from_date"/></td>
                         <td t-attf-class="o_not_editable d-none d-md-table-cell">

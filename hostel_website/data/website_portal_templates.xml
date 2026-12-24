@@ -2,7 +2,7 @@
 <odoo>
 <record id="portal_leave_requests" model="portal.entry">
         <field name="name">Your Leave Requests</field>
-        <field name="description">Follow, view or pay your orders</field>
+        <field name="description">Follow, view  your leave requests</field>
         <field name="url">/my/leaves</field>
         <field name="image" type="bytes" file="hr_expense/static/img/transport.svg"/>
         <field name="category">client_category</field>
